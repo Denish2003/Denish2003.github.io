@@ -75,8 +75,7 @@ export default function About() {
           </p>
           <p style={{ fontSize: 'clamp(15px,1.6vw,17px)', color: 'var(--text-2)', lineHeight: 1.8, maxWidth: 540, marginBottom: '1.5rem' }}>
             I grew up in New Jersey and found myself at Princeton studying Computer Science with
-            three minors - Statistics & Machine Learning, Visual Arts, and Architecture &
-            Engineering. That's not a flex; it's a confession: I genuinely cannot pick a lane.
+            a minor in Statistics & Machine Learning. That's not a flex; it's a confession: I genuinely cannot pick a lane.
           </p>
           <p style={{ fontSize: 'clamp(15px,1.6vw,17px)', color: 'var(--text-2)', lineHeight: 1.8, maxWidth: 540, marginBottom: '2rem' }}>
             I believe the most interesting work happens at the edges of disciplines.
@@ -136,7 +135,7 @@ export default function About() {
         <p style={{ fontSize: 'clamp(15px,1.6vw,18px)', color: 'var(--text-2)', marginTop: '1rem', marginBottom: '3rem' }}>
           B.S.E. in Computer Science · Sep 2022 – May 2026<br />
           <span style={{ color: 'var(--muted)', fontSize: '0.9em' }}>
-            Minors: Statistics & Machine Learning · Visual Arts · Architecture & Engineering
+            Minor: Statistics & Machine Learning
           </span>
         </p>
         <div className="skills-grid">

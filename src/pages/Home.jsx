@@ -423,7 +423,6 @@ export default function Home() {
             <span className="what-label art">Art</span>
             <h3 className="what-title">Craft &amp;<br />creativity</h3>
             <p className="what-desc">
-              I have a Visual Arts minor and an Architecture minor for a reason.
               The same eye that makes a compelling painting makes a compelling UI.
               I bring that aesthetic sensibility to everything I build.
             </p>
@@ -464,7 +463,7 @@ export default function Home() {
             </h2>
             <p>
               I'm a senior at <strong>Princeton University</strong> studying Computer Science
-              with minors in Statistics &amp; ML and interest in Visual Arts, and Architecture &amp; Engineering.
+              with minor in Statistics &amp; ML and interest in Visual Arts, and Architecture &amp; Engineering.
               That's not a typo - I genuinely can't pick a lane.
             </p>
             <p>
@@ -472,7 +471,7 @@ export default function Home() {
               human empathy. Four years sharpening both sides.
             </p>
             <div className="role-chips">
-              {['Visual Arts Minor', 'Architecture Minor', 'Statistics & ML Minor', 'AI Research'].map(r => (
+              {['Statistics & ML Minor', 'AI Research'].map(r => (
                 <span key={r} className="role-chip">{r}</span>
               ))}
             </div>
