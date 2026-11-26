@@ -1,10 +1,5 @@
-import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { TIMELINE } from '../data/content.jsx'
-
-gsap.registerPlugin(ScrollTrigger)
 
 const SKILLS = [
   {
@@ -26,41 +21,6 @@ const SKILLS = [
 ]
 
 export default function About() {
-  useEffect(() => {
-    gsap.fromTo('.about-hero > *',
-      { opacity: 0, y: 40 },
-      { opacity: 1, y: 0, stagger: 0.1, duration: 0.8, ease: 'power3.out', delay: 0.1 }
-    )
-    const els = gsap.utils.toArray('.st-fade')
-    els.forEach(el => {
-      gsap.fromTo(el,
-        { opacity: 0, y: 45 },
-        {
-          opacity: 1, y: 0,
-          duration: 0.85, ease: 'power3.out',
-          scrollTrigger: { trigger: el, start: 'top 85%', once: true },
-        }
-      )
-    })
-    gsap.fromTo('.skill-card',
-      { opacity: 0, y: 40, scale: 0.97 },
-      {
-        opacity: 1, y: 0, scale: 1,
-        stagger: 0.08, duration: 0.7, ease: 'power3.out',
-        scrollTrigger: { trigger: '.skills-grid', start: 'top 82%', once: true },
-      }
-    )
-    gsap.fromTo('.tl-item',
-      { opacity: 0, x: -30 },
-      {
-        opacity: 1, x: 0,
-        stagger: 0.1, duration: 0.7, ease: 'power3.out',
-        scrollTrigger: { trigger: '.timeline', start: 'top 82%', once: true },
-      }
-    )
-    return () => ScrollTrigger.getAll().forEach(t => t.kill())
-  }, [])
-
   return (
     <>
       {/* Hero */}
@@ -86,7 +46,7 @@ export default function About() {
       </div>
 
       {/* Skills */}
-      <div className="skills-section section st-fade">
+      <div className="skills-section section">
         <p className="section-label">Skills & Tools</p>
         <h2 className="section-title">What I work with</h2>
         <div className="skills-grid">
@@ -102,7 +62,7 @@ export default function About() {
       </div>
 
       {/* Experience */}
-      <div className="exp-section section st-fade">
+      <div className="exp-section section">
         <p className="section-label">Experience</p>
         <h2 className="section-title" style={{ marginBottom: 0 }}>Where I've worked</h2>
         <div className="timeline">
@@ -123,7 +83,7 @@ export default function About() {
       </div>
 
       {/* Education */}
-      <div className="section st-fade" style={{ borderTop: '1px solid var(--border)' }}>
+      <div className="section" style={{ borderTop: '1px solid var(--border)' }}>
         <p className="section-label">Education</p>
         <h2 className="section-title">Princeton University</h2>
         <p style={{ fontSize: 'clamp(15px,1.6vw,18px)', color: 'var(--text-2)', marginTop: '1rem', marginBottom: '3rem' }}>
@@ -153,7 +113,7 @@ export default function About() {
       </div>
 
       {/* Contact */}
-      <div className="contact-section section st-fade">
+      <div className="contact-section section">
         <p className="section-label">Let's Connect</p>
         <h2 className="section-title">Get in touch</h2>
         <div className="contact-links">

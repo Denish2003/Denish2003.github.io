@@ -1,10 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useState } from 'react'
 import { ProjectIndex } from '../components/ProjectIndex.jsx'
 import { PROJECTS } from '../data/content.jsx'
-
-gsap.registerPlugin(ScrollTrigger)
 
 const FILTERS = [
   { id: 'all', label: 'All projects' },
@@ -14,32 +10,13 @@ const FILTERS = [
 ]
 
 export default function Work() {
-  const pageRef = useRef(null)
   const [activeFilter, setActiveFilter] = useState('all')
   const visibleProjects = PROJECTS.filter(
     project => activeFilter === 'all' || project.cat === activeFilter
   )
 
-  useEffect(() => {
-    const context = gsap.context(() => {
-      gsap.fromTo('.work-hero > *',
-        { opacity: 0, y: 24 },
-        { opacity: 1, y: 0, stagger: 0.1, duration: 0.7, ease: 'power3.out' }
-      )
-      gsap.fromTo('.project-index-item',
-        { opacity: 0, y: 24 },
-        {
-          opacity: 1, y: 0, stagger: 0.06, duration: 0.6, ease: 'power3.out',
-          scrollTrigger: { trigger: '.project-index', start: 'top 85%', once: true },
-        }
-      )
-    }, pageRef)
-
-    return () => context.revert()
-  }, [])
-
   return (
-    <div ref={pageRef}>
+    <div>
       <header className="work-hero">
         <p className="section-label">Work index</p>
         <h1 className="big-name">Projects</h1>

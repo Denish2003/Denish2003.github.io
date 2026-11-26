@@ -81,4 +81,6 @@ values may use `clamp()` when they describe a layout transition.
 | `--duration-slow` | `0.35s` | Larger state changes |
 
 Motion is feedback, not decoration. Respect reduced-motion preferences, keep content
-visible before animation, and avoid hover movement on non-interactive content.
+visible in its final position immediately, and avoid hover movement on non-interactive
+content. Route changes and filters update without entrance or exit choreography; subtle
+transitions are reserved for focus, hover, and expanded states.

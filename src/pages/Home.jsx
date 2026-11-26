@@ -1,11 +1,6 @@
-import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ProjectIndex } from '../components/ProjectIndex.jsx'
 import { PROJECTS } from '../data/content.jsx'
-
-gsap.registerPlugin(ScrollTrigger)
 
 const FEATURED_IDS = ['acmu', 'thesis', 'verisk']
 const DONATION_STEPS = [
@@ -18,29 +13,10 @@ const DONATION_STEPS = [
 ]
 
 export default function Home() {
-  const pageRef = useRef(null)
   const featuredProjects = PROJECTS.filter(project => FEATURED_IDS.includes(project.id))
 
-  useEffect(() => {
-    const context = gsap.context(() => {
-      gsap.fromTo('.home-hero-content > *',
-        { opacity: 0, y: 24 },
-        { opacity: 1, y: 0, stagger: 0.1, duration: 0.7, ease: 'power3.out' }
-      )
-      gsap.fromTo('.project-index-item',
-        { opacity: 0, y: 24 },
-        {
-          opacity: 1, y: 0, stagger: 0.08, duration: 0.6, ease: 'power3.out',
-          scrollTrigger: { trigger: '.project-index', start: 'top 85%', once: true },
-        }
-      )
-    }, pageRef)
-
-    return () => context.revert()
-  }, [])
-
   return (
-    <div ref={pageRef}>
+    <div>
       <header className="hero home-hero">
         <div className="hero-left home-hero-content">
           <p className="hero-eyebrow">Denish Patel / Selected work</p>

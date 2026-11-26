@@ -1,11 +1,6 @@
-import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
 import { Routes, Route, Link, useLocation } from 'react-router-dom'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import Lenis from 'lenis'
 
-import { Cursor } from './components/Cursor.jsx'
-import { Loader } from './components/Loader.jsx'
 import { Nav } from './components/Nav.jsx'
 import { Footer } from './components/Footer.jsx'
 
@@ -13,8 +8,6 @@ import Home  from './pages/Home.jsx'
 import Work  from './pages/Work.jsx'
 import About from './pages/About.jsx'
 import Art   from './pages/Art.jsx'
-
-gsap.registerPlugin(ScrollTrigger)
 
 const PAGE_META = {
   '/': {
@@ -57,8 +50,6 @@ function NotFound() {
 
 export default function App() {
   const location  = useLocation()
-  const lenisRef  = useRef(null)
-  const curtainRef = useRef(null)
 
   useEffect(() => {
     const pagePath = location.pathname.replace(/\/+$/, '') || '/'
@@ -90,43 +81,12 @@ export default function App() {
     canonical.href = pageUrl
   }, [location.pathname])
 
-  /* ── Lenis smooth scroll ── */
-  useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.1,
-      easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    })
-    lenisRef.current = lenis
-    lenis.on('scroll', ScrollTrigger.update)
-    gsap.ticker.add(time => lenis.raf(time * 1000))
-    gsap.ticker.lagSmoothing(0)
-    return () => { lenis.destroy() }
-  }, [])
-
-  /* ── Curtain instantly covers page before paint (no flash) ── */
   useLayoutEffect(() => {
-    gsap.set(curtainRef.current, { scaleY: 1 })
     window.scrollTo(0, 0)
-  }, [location.pathname])
-
-  /* ── Curtain animates away after paint → reveals new page ── */
-  useEffect(() => {
-    lenisRef.current?.scrollTo(0, { immediate: true })
-    gsap.to(curtainRef.current, {
-      scaleY: 0,
-      duration: 0.8,
-      ease: 'power4.inOut',
-      delay: 0.05,
-      onComplete: () => ScrollTrigger.refresh(),
-    })
   }, [location.pathname])
 
   return (
     <>
-      <div className="page-curtain" ref={curtainRef} />
-      <Cursor />
-      <Loader />
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Nav />
       <main id="main-content" tabIndex={-1}>

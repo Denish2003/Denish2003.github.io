@@ -77,69 +77,8 @@ button { font-family: inherit; }
 }
 .skip-link:focus { transform: translateY(0); }
 
-/* Custom cursor only on real pointer devices */
-@media (hover: hover) and (pointer: fine) {
-  body, button { cursor: none; }
-  a { cursor: none; }
-}
 img { display: block; max-width: 100%; }
 ul { list-style: none; }
-
-/* ─── CURSOR — hidden on touch, visible on mouse devices ─ */
-.cursor-dot, .cursor-ring { display: none; }
-@media (hover: hover) and (pointer: fine) {
-  .cursor-dot, .cursor-ring { display: block; }
-}
-.cursor-dot {
-  position: fixed; top: 0; left: 0;
-  width: 8px; height: 8px;
-  background: var(--text);
-  border-radius: 50%;
-  pointer-events: none; z-index: 9999;
-  transform: translate(-50%, -50%);
-  mix-blend-mode: difference;
-  transition: opacity 0.3s;
-}
-.cursor-ring {
-  position: fixed; top: 0; left: 0;
-  width: 40px; height: 40px;
-  border: 1.5px solid rgba(240,240,239,0.3);
-  border-radius: 50%;
-  pointer-events: none; z-index: 9998;
-  transform: translate(-50%, -50%);
-  transition: width 0.4s var(--ease), height 0.4s var(--ease),
-              border-color 0.4s, opacity 0.3s;
-}
-.cursor-ring.hovered { width: 60px; height: 60px; border-color: rgba(240,85,37,0.5); }
-.cursor-dot.hidden, .cursor-ring.hidden { opacity: 0; }
-
-/* ─── LOADER ─────────────────────────────────────────── */
-.loader {
-  position: fixed; inset: 0; z-index: 99999;
-  background: var(--bg);
-  display: flex; align-items: center; justify-content: center;
-  flex-direction: column; gap: var(--space-5);
-}
-.loader-logo {
-  font-family: var(--font-display);
-  font-size: clamp(64px, 12vw, 120px);
-  font-weight: 700;
-  letter-spacing: -0.05em;
-  color: var(--text);
-  overflow: hidden;
-}
-.loader-logo span { color: var(--accent); }
-.loader-bar-wrap {
-  width: 200px; height: 2px;
-  background: rgba(255,255,255,0.08);
-  border-radius: 2px;
-  overflow: hidden;
-}
-.loader-bar {
-  height: 100%; width: 0;
-  background: var(--accent);
-  border-radius: 2px;
-}
 
 /* ─── NAV ────────────────────────────────────────────── */
 .nav {
@@ -291,26 +230,6 @@ ul { list-style: none; }
 }
 .hero-sub strong { color: var(--text); font-weight: 500; }
 .hero-ctas { display: flex; gap: var(--space-4); flex-wrap: wrap; margin-bottom: var(--space-8); }
-/* Scroll indicator */
-.hero-scroll {
-  position: absolute; bottom: 2.5rem; left: var(--pad); z-index: 1;
-  display: flex; align-items: center; gap: 14px; opacity: 0;
-}
-.scroll-bar {
-  width: 48px; height: 1px; background: var(--muted);
-  position: relative; overflow: hidden;
-}
-.scroll-bar::after {
-  content: ''; position: absolute; top: 0; left: -100%;
-  width: 100%; height: 100%; background: var(--accent);
-  animation: scanline 2.5s ease-in-out 2.5s infinite;
-}
-@keyframes scanline { 0%{left:-100%} 50%{left:0} 100%{left:100%} }
-.scroll-txt {
-  font-size: var(--type-2xs); letter-spacing: 0.14em;
-  text-transform: uppercase; color: var(--muted);
-}
-
 /* ─── PROJECT INDEX ──────────────────────────────────── */
 .evidence-heading { margin-bottom: var(--space-6); }
 .project-index {
@@ -478,18 +397,14 @@ ul { list-style: none; }
 }
 .gallery-item img {
   width: 100%; display: block;
-  filter: brightness(0.85) saturate(0.9);
-  transition: transform 0.6s var(--ease), filter 0.4s;
+  transition: transform var(--duration-base) var(--ease);
 }
-.gallery-item:hover img { transform: scale(1.04); filter: brightness(1) saturate(1.05); }
+.gallery-item:hover img { transform: scale(1.02); }
 .gallery-overlay {
   position: absolute; inset: 0;
   background: linear-gradient(to top, rgba(8,8,10,0.85) 0%, transparent 55%);
-  opacity: 0; transition: opacity 0.35s;
   display: flex; align-items: flex-end; padding: 16px;
 }
-.gallery-item:hover .gallery-overlay { opacity: 1; }
-.gallery-item:focus-visible .gallery-overlay { opacity: 1; }
 .gallery-label { font-size: var(--type-sm); font-weight: 500; color: var(--text); }
 
 /* Lightbox */
@@ -555,19 +470,6 @@ ul { list-style: none; }
   justify-content: center; gap: var(--space-5);
 }
 
-/* ─── PAGE TRANSITION CURTAIN ────────────────────────── */
-.page-curtain {
-  position: fixed; inset: 0; z-index: 8000;
-  background: var(--bg-2);
-  transform: scaleY(0);
-  transform-origin: top center;
-  pointer-events: none;
-}
-.page-curtain::after {
-  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
-  height: 3px; background: var(--accent);
-}
-
 /* ─── RESPONSIVE ─────────────────────────────────────── */
 @media (max-width: 1100px) {
   .hero { grid-template-columns: 1fr; }
@@ -610,6 +512,16 @@ ul { list-style: none; }
 @media (max-width: 480px) {
   .hero-ctas { flex-direction: column; align-items: stretch; }
   .hero-ctas .btn { text-align: center; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
   .gallery-grid { columns: 1; }
   .skills-grid { grid-template-columns: 1fr; }
   .footer { flex-direction: column; text-align: center; }

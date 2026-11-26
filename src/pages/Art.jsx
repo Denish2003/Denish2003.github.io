@@ -1,5 +1,4 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
-import { gsap } from 'gsap'
 import { ART_ITEMS } from '../data/content.jsx'
 
 const FILTERS = [
@@ -18,22 +17,6 @@ export default function Art() {
   const visible = ART_ITEMS.filter(
     item => activeFilter === 'all' || item.cat === activeFilter
   )
-
-  /* ── entrance animation ── */
-  useEffect(() => {
-    gsap.fromTo('.art-hero > *',
-      { opacity: 0, y: 40 },
-      { opacity: 1, y: 0, stagger: 0.1, duration: 0.8, ease: 'power3.out', delay: 0.1 }
-    )
-  }, [])
-
-  /* ── re-animate gallery on filter change ── */
-  useEffect(() => {
-    gsap.fromTo('.gallery-item',
-      { opacity: 0, scale: 0.94 },
-      { opacity: 1, scale: 1, stagger: 0.04, duration: 0.55, ease: 'power3.out' }
-    )
-  }, [activeFilter])
 
   const closeLb = useCallback(() => setLightboxItem(null), [])
 
