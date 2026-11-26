@@ -18,10 +18,9 @@ export default function Work() {
   return (
     <div>
       <header className="work-hero">
-        <p className="section-label">Work index</p>
         <h1 className="big-name">Projects</h1>
         <p className="section-desc">
-          Design, software engineering, research, and data science work.
+          Projects in product design, software engineering, HCI research, and data science.
         </p>
         <div className="work-filter" role="group" aria-label="Filter projects">
           {FILTERS.map(filter => (

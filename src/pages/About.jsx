@@ -26,7 +26,6 @@ export default function About() {
       {/* Hero */}
       <div className="about-hero">
         <div>
-          <p className="section-label">About Me</p>
           <h1 className="big-name">Hi, I'm<br />Denish<span style={{ color: 'var(--accent)' }}>.</span></h1>
           <p className="about-tagline">
             Software engineer, product designer, and visual artist.
@@ -37,7 +36,7 @@ export default function About() {
             projects across product design, research, and visual art.
           </p>
           <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-            <Link to="/work" className="btn btn-primary">View My Work →</Link>
+            <Link to="/work" className="btn btn-primary">Browse projects →</Link>
           </div>
         </div>
         <div>
@@ -47,8 +46,7 @@ export default function About() {
 
       {/* Skills */}
       <div className="skills-section section">
-        <p className="section-label">Skills & Tools</p>
-        <h2 className="section-title">What I work with</h2>
+        <h2 className="section-title">Skills and tools</h2>
         <div className="skills-grid">
           {SKILLS.map(cat => (
             <div key={cat.title} className="skill-card">
@@ -63,8 +61,7 @@ export default function About() {
 
       {/* Experience */}
       <div className="exp-section section">
-        <p className="section-label">Experience</p>
-        <h2 className="section-title" style={{ marginBottom: 0 }}>Where I've worked</h2>
+        <h2 className="section-title" style={{ marginBottom: 0 }}>Experience</h2>
         <div className="timeline">
           {TIMELINE.map((item, i) => (
             <div key={i} className="tl-item">
@@ -114,8 +111,7 @@ export default function About() {
 
       {/* Contact */}
       <div className="contact-section section">
-        <p className="section-label">Let's Connect</p>
-        <h2 className="section-title">Get in touch</h2>
+        <h2 className="section-title">Contact</h2>
         <div className="contact-links">
           <a href="mailto:dp9798@alumni.princeton.edu" className="contact-item">
             <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>

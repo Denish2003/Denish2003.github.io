@@ -69,16 +69,13 @@ export default function Art() {
       )}
 
       <div className="art-hero">
-        <p className="section-label">Creative Work</p>
         <h1 className="big-name" style={{ fontSize: 'clamp(52px,8vw,110px)' }}>
           Art &amp;<br /><em>Making.</em>
         </h1>
         <p className="about-tagline" style={{ maxWidth: 560, marginTop: '1.5rem' }}>
-          When I'm not writing code or designing interfaces, I'm drawing, painting, or building
-          physical things. The same eye that makes a good UI makes a good painting.
-          Click any piece to enlarge.
+          Drawings, paintings, digital art, and architecture studies. Select a piece to view it larger.
         </p>
-        <div className="gallery-filter">
+        <div className="gallery-filter" role="group" aria-label="Filter artwork">
           {FILTERS.map(f => (
             <button
               key={f.id}

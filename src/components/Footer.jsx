@@ -13,7 +13,7 @@ export function Footer() {
         <Link to="/about">About</Link>
         <a href="https://linkedin.com/in/denishpatel13" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         <a href="https://github.com/Denish2003" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a href="mailto:dp9798@alumni.princeton.edu">Email ↗</a>
+        <a href="mailto:dp9798@alumni.princeton.edu">Email Denish ↗</a>
       </div>
     </footer>
   )

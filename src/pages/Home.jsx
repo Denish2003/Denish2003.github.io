@@ -48,12 +48,8 @@ export default function Home() {
         <div className="donation-heading">
           <p className="section-label">Senior thesis / data donation</p>
           <h2 className="section-title" id="donation-title">
-            Participant control, from consent to donation
+            How participants review a conversation before donation
           </h2>
-          <p className="section-desc">
-            The thesis explores a participant experience for sharing sensitive AI
-            conversation data, with review and redaction before donation.
-          </p>
         </div>
         <ol className="donation-rail">
           {DONATION_STEPS.map(step => (
