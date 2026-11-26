@@ -71,16 +71,12 @@ export default function About() {
           <p className="section-label">About Me</p>
           <h1 className="big-name">Hi, I'm<br />Denish<span style={{ color: 'var(--accent)' }}>.</span></h1>
           <p className="about-tagline">
-            Princeton CS senior. Product designer. Software engineer. Occasional painter.
+            Software engineer, product designer, and visual artist.
           </p>
           <p style={{ fontSize: 'clamp(15px,1.6vw,17px)', color: 'var(--text-2)', lineHeight: 1.8, maxWidth: 540, marginBottom: '1.5rem' }}>
-            I grew up in New Jersey and found myself at Princeton studying Computer Science with
-            a minor in Statistics & Machine Learning. That's not a flex; it's a confession: I genuinely cannot pick a lane.
-          </p>
-          <p style={{ fontSize: 'clamp(15px,1.6vw,17px)', color: 'var(--text-2)', lineHeight: 1.8, maxWidth: 540, marginBottom: '2rem' }}>
-            I believe the most interesting work happens at the edges of disciplines.
-            Code and design aren't opposites - they're the same impulse: take something
-            messy and make it clear, useful, and maybe beautiful.
+            I grew up in New Jersey and studied Computer Science at Princeton, with a minor
+            in Statistics &amp; Machine Learning. I now work in software engineering, with
+            projects across product design, research, and visual art.
           </p>
           <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
             <Link to="/work" className="btn btn-primary">View My Work →</Link>
@@ -121,7 +117,7 @@ export default function About() {
               <div className="tl-body">
                 <div className="tl-role">{item.role}</div>
                 <div className="tl-company">{item.company}</div>
-                <div className="tl-desc">{item.desc}</div>
+                {item.desc && <div className="tl-desc">{item.desc}</div>}
               </div>
             </div>
           ))}
@@ -162,9 +158,6 @@ export default function About() {
       <div className="contact-section section st-fade">
         <p className="section-label">Let's Connect</p>
         <h2 className="section-title">Get in touch</h2>
-        <p className="section-desc" style={{ margin: '1rem auto 2.5rem', textAlign: 'center' }}>
-          Based in Princeton, NJ.
-        </p>
         <div className="contact-links">
           <a href="mailto:dp9798@alumni.princeton.edu" className="contact-item">
             <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -174,8 +167,8 @@ export default function About() {
             <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             +1 (929) 371-9720
           </a>
-          <a href="https://linkedin.com/in/denishpatel13" className="contact-item" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a href="https://github.com/Denish2003" className="contact-item" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://linkedin.com/in/denishpatel13" className="contact-item" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="https://github.com/Denish2003" className="contact-item" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </div>
       </div>
     </>

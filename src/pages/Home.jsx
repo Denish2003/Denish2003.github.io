@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ParticleCanvas } from '../components/ParticleCanvas.jsx'
+import { ProjectCard } from '../components/ProjectCard.jsx'
 import { PROJECTS } from '../data/content.jsx'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -16,68 +17,14 @@ function splitChars(text) {
   ))
 }
 
-function Counter({ to, suffix = '' }) {
-  const ref = useRef()
-  useEffect(() => {
-    const el = ref.current
-    const io = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return
-      io.disconnect()
-      const start = performance.now()
-      const dur   = 1800
-      const update = now => {
-        const t = Math.min((now - start) / dur, 1)
-        const eased = 1 - Math.pow(1 - t, 3)
-        el.textContent = Math.round(eased * to).toLocaleString() + suffix
-        if (t < 1) requestAnimationFrame(update)
-      }
-      requestAnimationFrame(update)
-    }, { threshold: 0.5 })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [to, suffix])
-  return <span ref={ref}>0{suffix}</span>
-}
-
-/* ── ProjectCard ─────────────────────────────────────── */
-function ProjectCard({ project, featured = false }) {
-  const { wide, year, tags, title, desc, link, linkLabel, linkCls, ph, phEls, img, cat } = project
-  return (
-    <a
-      href={link}
-      className={`project-card${wide && featured ? ' card-wide' : ''}`}
-      data-cat={cat}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <div className="card-img">
-        {img
-          ? <img src={img} alt={title} loading="lazy" />
-          : <div className={`ph ${ph}`}>{phEls}</div>
-        }
-        <div className="card-year">{year}</div>
-      </div>
-      <div className="card-body">
-        <div className="card-tags">
-          {tags.map(t => <span key={t.label} className={`tag ${t.cls}`}>{t.label}</span>)}
-        </div>
-        <h3 className="card-title">{title}</h3>
-        <p className="card-desc">{desc}</p>
-        <span className={`card-link ${linkCls}`}>{linkLabel}</span>
-      </div>
-    </a>
-  )
-}
-
 /* ── page ────────────────────────────────────────────── */
-const ROTATE_WORDS = ['Engineer', 'Designer', 'Artist']
+const ROTATE_WORDS = ['software engineer', 'product designer', 'visual artist']
 const FEATURED = ['acmu', 'thesis', 'verisk']
 
 export default function Home() {
   const [wordIdx, setWordIdx] = useState(0)
   const wordRef    = useRef()
   const heroRef    = useRef()
-  const sectionsRef = useRef([])
 
   /* ── Word rotator ── */
   useEffect(() => {
@@ -108,13 +55,6 @@ export default function Home() {
       .to('.hero-tagline', { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, '-=0.3')
       .to('.hero-sub',     { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, '-=0.35')
       .to('.hero-ctas',    { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, '-=0.3')
-      .to('.hero-stats',   { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, '-=0.25')
-      .to('.hero-right',   { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, '-=0.5')
-
-    /* floating code card animation */
-    gsap.to('.code-card', {
-      y: '-12px', duration: 3.5, ease: 'sine.inOut', repeat: -1, yoyo: true, delay: delay + 1,
-    })
 
     return () => tl.kill()
   }, [])
@@ -271,95 +211,32 @@ export default function Home() {
         <div className="hero">
           {/* left */}
           <div className="hero-left">
-            <p className="hero-eyebrow" style={{ opacity: 0, transform: 'translateY(20px)' }}>
+            <p className="hero-eyebrow">
               <span className="eyebrow-dot" />
-              Princeton CS '26 &nbsp;·&nbsp; Software Engineer &nbsp;·&nbsp; Product Designer
+              Software Engineer &nbsp;·&nbsp; Product Designer &nbsp;·&nbsp; Artist
             </p>
 
-            <h1 className="hero-title">
+            <h1 className="hero-title" aria-label="Denish Patel">
               <span className="hero-title-line">{splitChars('Denish')}</span>
               <span className="hero-title-line">{splitChars('Patel.')}</span>
             </h1>
 
-            <p className="hero-tagline" style={{ opacity: 0, transform: 'translateY(16px)' }}>
+            <p className="hero-tagline">
               <span>I am a&nbsp;</span>
               <span className="tagline-word" ref={wordRef}>{ROTATE_WORDS[wordIdx]}</span>
-              <span>&nbsp;by nature.</span>
             </p>
 
-            <p className="hero-sub" style={{ opacity: 0, transform: 'translateY(16px)' }}>
-              I build software that ships and design products people{' '}
-              <strong>actually want to use.</strong> Princeton CS senior finishing a
-              senior thesis on AI data donation - bridging{' '}
-              <strong>software engineering</strong> and <strong>product design</strong>.
+            <p className="hero-sub">
+              My work spans software engineering, product design, HCI research, and visual art.
             </p>
 
-            <div className="hero-ctas" style={{ opacity: 0, transform: 'translateY(16px)' }}>
+            <div className="hero-ctas">
               <Link to="/work" className="btn btn-primary">View My Work →</Link>
               <Link to="/about" className="btn btn-outline">About Me</Link>
             </div>
 
-            {/* <div className="hero-stats" style={{ opacity: 0, transform: 'translateY(16px)' }}>
-              <div>
-                <div className="stat-num"><Counter to={2500} suffix="+" /></div>
-                <div className="stat-lbl">Bug reports analyzed</div>
-              </div>
-              <div>
-                <div className="stat-num"><Counter to={30} suffix="+" /></div>
-                <div className="stat-lbl">Students tutored weekly</div>
-              </div>
-              <div>
-                <div className="stat-num"><Counter to={95} suffix="%" /></div>
-                <div className="stat-lbl">Time reduction at Verisk</div>
-              </div>
-              <div>
-                <div className="stat-num">4</div>
-                <div className="stat-lbl">Years at Princeton</div>
-              </div>
-            </div> */}
           </div>
 
-          {/* right: code card */}
-          <div className="hero-right" style={{ opacity: 0, transform: 'translateY(20px)' }}>
-            <div className="code-card">
-              <div className="code-card-header">
-                <span className="traffic-dot red" />
-                <span className="traffic-dot yellow" />
-                <span className="traffic-dot green" />
-                <span className="code-filename">denish.js</span>
-              </div>
-              <div className="code-body">
-                <span className="c-keyword">const </span>
-                <span className="c-var">denish</span>
-                <span className="c-bracket"> = {'{'}</span>{'\n'}
-                {'  '}<span className="c-prop">role</span>
-                <span className="c-bracket">: </span>
-                <span className="c-string">'engineer + designer'</span>
-                <span className="c-bracket">,</span>{'\n'}
-                {'  '}<span className="c-prop">school</span>
-                <span className="c-bracket">: </span>
-                <span className="c-string">"Princeton '26"</span>
-                <span className="c-bracket">,</span>{'\n'}
-                {'  '}<span className="c-prop">skills</span>
-                <span className="c-bracket">: [</span>{'\n'}
-                {'    '}<span className="c-string">'React'</span>
-                <span className="c-bracket">, </span>
-                <span className="c-string">'Figma'</span>
-                <span className="c-bracket">,</span>{'\n'}
-                {'    '}<span className="c-string">'Python'</span>
-                <span className="c-bracket">, </span>
-                <span className="c-string">'GSAP'</span>
-                <span className="c-bracket">,</span>{'\n'}
-                {'    '}<span className="c-string">'AWS Bedrock'</span>{'\n'}
-                {'  '}<span className="c-bracket">],</span>{'\n'}
-                {'  '}<span className="c-prop">status</span>
-                <span className="c-bracket">: </span>
-                <span className="c-accent">'SWE @ BlackRock'</span>{'\n'}
-                <span className="c-bracket">{'}'}</span>
-                <span className="code-cursor" />
-              </div>
-            </div>
-          </div>
         </div>
 
       </div>
@@ -445,7 +322,7 @@ export default function Home() {
           <Link to="/work" className="btn btn-outline">View All Projects →</Link>
         </div>
         <div className="projects-grid">
-          {featured.map(p => <ProjectCard key={p.id} project={p} featured />)}
+          {featured.map(p => <ProjectCard key={p.id} project={p} />)}
         </div>
       </div>
 
@@ -462,13 +339,9 @@ export default function Home() {
               Engineer.<br />Designer.<br /><em style={{ fontStyle: 'italic', color: 'var(--accent)' }}>Artist.</em>
             </h2>
             <p>
-              I'm a senior at <strong>Princeton University</strong> studying Computer Science
-              with minor in Statistics &amp; ML and interest in Visual Arts, and Architecture &amp; Engineering.
-              That's not a typo - I genuinely can't pick a lane.
-            </p>
-            <p>
-              I believe the best products live at the intersection of technical rigor and
-              human empathy. Four years sharpening both sides.
+              I studied Computer Science at <strong>Princeton University</strong> and now work
+              in software engineering. My projects include user research, interface design,
+              code, and visual art.
             </p>
             <div className="role-chips">
               {['Statistics & ML Minor', 'AI Research'].map(r => (
@@ -484,16 +357,13 @@ export default function Home() {
       <div className="contact-section section st-reveal">
         <p className="section-label">Let's Connect</p>
         <h2 className="section-title">Get in touch</h2>
-        <p className="section-desc" style={{ margin: '1rem auto 2.5rem', textAlign: 'center' }}>
-          Based in Atlanta, GA.
-        </p>
         <div className="contact-links">
           <a href="mailto:dp9798@alumni.princeton.edu" className="contact-item">
             <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
             dp9798@alumni.princeton.edu
           </a>
-          <a href="https://linkedin.com/in/denishpatel13" className="contact-item" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a href="https://github.com/Denish2003" className="contact-item" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://linkedin.com/in/denishpatel13" className="contact-item" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="https://github.com/Denish2003" className="contact-item" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </div>
       </div>
     </>

@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ART_ITEMS } from '../data/content.jsx'
 
@@ -11,7 +11,9 @@ const FILTERS = [
 
 export default function Art() {
   const [activeFilter, setActiveFilter] = useState('all')
-  const [lightboxSrc, setLightboxSrc] = useState(null)
+  const [lightboxItem, setLightboxItem] = useState(null)
+  const triggerRef = useRef(null)
+  const closeButtonRef = useRef(null)
 
   const visible = ART_ITEMS.filter(
     item => activeFilter === 'all' || item.cat === activeFilter
@@ -33,32 +35,58 @@ export default function Art() {
     )
   }, [activeFilter])
 
-  /* ── lightbox keyboard ── */
-  const closeLb = useCallback(() => setLightboxSrc(null), [])
-  useEffect(() => {
-    const handler = e => { if (e.key === 'Escape') closeLb() }
-    window.addEventListener('keydown', handler)
-    return () => window.removeEventListener('keydown', handler)
-  }, [closeLb])
+  const closeLb = useCallback(() => setLightboxItem(null), [])
 
-  /* lock scroll when lightbox open */
   useEffect(() => {
-    document.body.style.overflow = lightboxSrc ? 'hidden' : ''
-  }, [lightboxSrc])
+    if (!lightboxItem) return
+
+    const previousOverflow = document.body.style.overflow
+    const onKeyDown = event => {
+      if (event.key === 'Escape') closeLb()
+      if (event.key === 'Tab') {
+        event.preventDefault()
+        closeButtonRef.current?.focus()
+      }
+    }
+
+    document.body.style.overflow = 'hidden'
+    document.addEventListener('keydown', onKeyDown)
+    closeButtonRef.current?.focus()
+
+    return () => {
+      document.body.style.overflow = previousOverflow
+      document.removeEventListener('keydown', onKeyDown)
+      triggerRef.current?.focus()
+    }
+  }, [lightboxItem, closeLb])
 
   return (
     <>
       <div className="hero-ambient-1" />
       <div className="hero-ambient-2" />
 
-      {/* lightbox */}
-      <div
-        className={`lightbox${lightboxSrc ? ' open' : ''}`}
-        onClick={e => { if (e.target.classList.contains('lightbox')) closeLb() }}
-      >
-        <button className="lightbox-close" onClick={closeLb}>✕</button>
-        {lightboxSrc && <img src={lightboxSrc} alt="Artwork" />}
-      </div>
+      {lightboxItem && (
+        <div
+          className="lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${lightboxItem.label} artwork`}
+          onClick={event => {
+            if (event.target === event.currentTarget) closeLb()
+          }}
+        >
+          <button
+            ref={closeButtonRef}
+            className="lightbox-close"
+            type="button"
+            aria-label="Close artwork viewer"
+            onClick={closeLb}
+          >
+            ×
+          </button>
+          <img src={lightboxItem.src} alt={lightboxItem.label} />
+        </div>
+      )}
 
       <div className="art-hero">
         <p className="section-label">Creative Work</p>
@@ -75,6 +103,7 @@ export default function Art() {
             <button
               key={f.id}
               className={`filter-btn${activeFilter === f.id ? ' active' : ''}`}
+              aria-pressed={activeFilter === f.id}
               onClick={() => setActiveFilter(f.id)}
             >
               {f.label}
@@ -85,16 +114,21 @@ export default function Art() {
 
       <div className="gallery-grid">
         {visible.map((item, i) => (
-          <div
+          <button
             key={`${item.src}-${i}`}
             className="gallery-item"
-            onClick={() => setLightboxSrc(item.src)}
+            type="button"
+            aria-label={`View ${item.label} larger`}
+            onClick={event => {
+              triggerRef.current = event.currentTarget
+              setLightboxItem(item)
+            }}
           >
-            <img src={item.src} alt={item.label} loading="lazy" />
+            <img src={item.src} alt="" loading="lazy" />
             <div className="gallery-overlay">
               <span className="gallery-label">{item.label}</span>
             </div>
-          </div>
+          </button>
         ))}
       </div>
     </>

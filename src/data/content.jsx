@@ -5,8 +5,9 @@ export const PROJECTS = [
     year: '2025',
     tags: [{ label: 'Product Design', cls: '' }, { label: 'UX Research', cls: 'research' }, { label: 'Figma', cls: '' }, { label: 'HCI', cls: '' }],
     title: 'ACMU - Platform for African Content Moderators',
-    desc: 'Princeton HCI course partnership with the African Content Moderators Union. Ran focus groups with members in Nigeria and Kenya to surface unmet needs - governance, job postings, mental health, anonymity, and crisis-response. Designed low-fidelity wireframes → high-fidelity Figma mockups with full visual identity and accessibility. Led rebrand concept design against five competitors.',
+    desc: 'Princeton HCI course partnership with the African Content Moderators Union. Ran focus groups with members in Nigeria and Kenya to surface needs around governance, job postings, mental health, anonymity, and crisis response. Designed wireframes and high-fidelity Figma mockups with a visual identity and accessibility considerations. Developed a rebrand concept informed by competitor review.',
     img: '/images/images/ACMU.png',
+    paper: { label: 'Read ACMU paper', href: '/papers/acmu-working-with-workers-world.pdf' },
     cat: 'design',
   },
   {
@@ -14,8 +15,9 @@ export const PROJECTS = [
     year: '2025–26',
     tags: [{ label: 'Product Design', cls: '' }, { label: 'Full-Stack', cls: 'eng' }, { label: 'Research', cls: 'research' }],
     title: 'AI Companionship Data Donation Platform',
-    desc: 'Senior thesis advised by Prof. Manoel Horta Ribeiro. Designed an end-to-end participant experience - consent, upload, review, redact, export, donate - for sensitive AI conversation data. Chat-style review interface (not a table) to match how participants actually read conversations, with inline PII flagging.',
+    desc: 'Senior thesis advised by Prof. Manoel Horta Ribeiro. Designed a participant experience for sensitive AI conversation data, from consent and upload through review, redaction, export, and donation. The review interface uses a conversation format with inline PII flagging.',
     img: '/images/images/thesis.png',
+    paper: { label: 'Read thesis paper', href: '/papers/thesis-ai-companionship-data-donation.pdf' },
     cat: 'design',
   },
   {
@@ -23,7 +25,7 @@ export const PROJECTS = [
     year: 'May–Aug 2025',
     tags: [{ label: 'Engineering', cls: 'eng' }, { label: 'Generative AI', cls: 'eng' }, { label: 'AWS Bedrock', cls: '' }, { label: 'Streamlit', cls: '' }],
     title: 'Agentic AI Data Standardization - Verisk Analytics',
-    desc: 'Software Engineering Intern on the Generative AI team. Built an agentic AI workflow with AWS Bedrock, S3, and Streamlit that reduced data standardization time by 95%. Worked closely with end users to shape the interface around their actual review process.',
+    desc: 'Software Engineering Intern on the Generative AI team. Built an agentic AI workflow with AWS Bedrock, S3, and Streamlit. Worked with end users to shape the interface around their review process.',
     img: '/images/images/verisk.webp',
     cat: 'eng',
   },
@@ -32,18 +34,7 @@ export const PROJECTS = [
     year: 'May–Aug 2024',
     tags: [{ label: 'Research', cls: 'research' }, { label: 'Security', cls: '' }, { label: 'Accessibility', cls: '' }],
     title: 'Security & Accessibility Empirical Study - University of Michigan',
-    desc: 'Conducted a large-scale empirical study of 2,500+ bug reports at the intersection of accessibility and security at University of Michigan. Surfaced usability gaps relevant to inclusive design - where security vulnerabilities actively harm accessible user experiences.',
-    ph: 'ph-health',
-    phEls: (
-      <>
-        <div className="ph-ui ph-topbar" />
-        <div className="ph-ui ph-chart" style={{ position: 'absolute', left: '11%', top: '20%', width: '78%', height: '60%', zIndex: 1 }}>
-          <div className="ph-bar" style={{ width: '18%', left: '10%', height: '42%', position: 'absolute', bottom: 0, borderRadius: '3px 3px 0 0', background: 'rgba(167,139,250,0.4)' }} />
-          <div className="ph-bar" style={{ width: '18%', left: '35%', height: '70%', position: 'absolute', bottom: 0, borderRadius: '3px 3px 0 0', background: 'rgba(167,139,250,0.6)' }} />
-          <div className="ph-bar" style={{ width: '18%', left: '60%', height: '55%', position: 'absolute', bottom: 0, borderRadius: '3px 3px 0 0', background: 'rgba(167,139,250,0.4)' }} />
-        </div>
-      </>
-    ),
+    desc: 'Studied issues at the intersection of software security and accessibility at the University of Michigan, looking for usability gaps that affect accessible user experiences.',
     cat: 'research',
   },
   {
@@ -70,38 +61,38 @@ export const TIMELINE = [
   {
     date: 'September 2026 – Present',
     role: 'Software Engineering',
-    company: 'BlackRock · Atlanta, GA',
+    company: 'BlackRock',
     desc: '',
   },
   {
     date: 'May – August 2025',
     role: 'Software Engineering Intern - Multi-Agents Systems Team',
     company: 'Verisk Analytics · Jersey City, NJ',
-    desc: 'Evaluated 3 multi-agent architecture patterns via working PoCs for loss-cost rating, selecting the optimal design that balanced latency, cost, and accuracy while maintaining 100% uptime. Automated multi-agent recommendation system using MCP for real-time API data retrieval and A2A for agent coordination, reducing manual rating review time by 40%.',
+    desc: 'Evaluated multi-agent architecture patterns through working proofs of concept for loss-cost rating. Built a recommendation workflow using MCP for real-time API data retrieval and A2A for agent coordination.',
   },
   {
     date: 'September 2023 – April 2026',
     role: 'CS & Mathematics Tutor',
     company: 'McGraw Center for Teaching & Learning · Princeton, NJ',
-    desc: 'Tutoring 30+ students weekly across introductory and advanced CS and mathematics courses.',
+    desc: 'Tutored students in introductory and advanced computer science and mathematics courses.',
   },
   {
     date: 'May – August 2025',
     role: 'Software Engineering Intern - Generative AI Team',
     company: 'Verisk Analytics · Jersey City, NJ',
-    desc: 'Built an agentic AI workflow with AWS Bedrock, S3, and Streamlit reducing data standardization time by 95%. Worked directly with end users to shape the interface around their actual review workflows.',
+    desc: 'Built an agentic AI workflow with AWS Bedrock, S3, and Streamlit. Worked directly with end users to shape the interface around their review workflows.',
   },
   {
     date: 'January 2024 – May 2025',
     role: 'Programming Systems Grader',
     company: 'Princeton Computer Science Department · Princeton, NJ',
-    desc: 'Conduct code reviews in C and ARM assembly language and provide feedback on projects for 200+ students. Evaluate code submissions based on time complexity, memory management, and style.',
+    desc: 'Reviewed code in C and ARM assembly and evaluated submissions for time complexity, memory management, and style.',
   },
   {
     date: 'May – August 2024',
     role: 'Software Security & Accessibility Researcher',
     company: 'University of Michigan · Flint, MI',
-    desc: 'Conducted a large-scale empirical study of 2,500+ bug reports at the intersection of accessibility and security. Surfaced usability gaps relevant to inclusive design.',
+    desc: 'Studied software security and accessibility issues, identifying usability gaps relevant to inclusive design.',
   },
   {
     date: 'May – August 2024',

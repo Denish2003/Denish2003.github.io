@@ -16,6 +16,9 @@ npm run build
 ```
 
 The build output is written to `docs/` because this repository is configured for GitHub Pages.
+The build also creates route entry points for `/work`, `/about`, and `/art`, plus
+`docs/404.html`, so GitHub Pages can load the React router on direct visits and unknown
+routes display an in-app not-found page.
 
 ## Project Structure
 

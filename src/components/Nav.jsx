@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 
 export function Nav() {
-  const navRef   = useRef()
+  const menuButtonRef = useRef(null)
+  const menuRef = useRef(null)
+  const firstMenuLinkRef = useRef(null)
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -13,16 +15,45 @@ export function Nav() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  /* lock body scroll when menu is open */
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : ''
+    if (!menuOpen) return
+
+    const previousOverflow = document.body.style.overflow
+    const onKeyDown = event => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+        return
+      }
+      if (event.key === 'Tab') {
+        const links = menuRef.current?.querySelectorAll('a[href]')
+        const firstLink = links?.[0]
+        const lastLink = links?.[links.length - 1]
+        if (event.shiftKey && document.activeElement === firstLink) {
+          event.preventDefault()
+          lastLink?.focus()
+        } else if (!event.shiftKey && document.activeElement === lastLink) {
+          event.preventDefault()
+          firstLink?.focus()
+        }
+      }
+    }
+
+    document.body.style.overflow = 'hidden'
+    document.addEventListener('keydown', onKeyDown)
+    firstMenuLinkRef.current?.focus()
+
+    return () => {
+      document.body.style.overflow = previousOverflow
+      document.removeEventListener('keydown', onKeyDown)
+      menuButtonRef.current?.focus()
+    }
   }, [menuOpen])
 
   const close = () => setMenuOpen(false)
 
   return (
     <>
-      <nav ref={navRef} className={`nav${scrolled ? ' scrolled' : ''}`}>
+      <nav className={`nav${scrolled ? ' scrolled' : ''}`} aria-label="Main navigation">
         <NavLink to="/" className="nav-logo" onClick={close}>Denish<span>.</span></NavLink>
 
         <div className="nav-pill">
@@ -33,22 +64,33 @@ export function Nav() {
         </div>
 
         <div className="nav-right">
-          <a href="https://linkedin.com/in/denishpatel13" className="nav-social" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a href="https://github.com/Denish2003" className="nav-social" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://linkedin.com/in/denishpatel13" className="nav-social" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="https://github.com/Denish2003" className="nav-social" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           <a href="mailto:dp9798@alumni.princeton.edu" className="nav-social">dp9798@alumni.princeton.edu</a>
         </div>
 
         <button
+          ref={menuButtonRef}
           className={`hamburger${menuOpen ? ' open' : ''}`}
+          type="button"
           onClick={() => setMenuOpen(v => !v)}
-          aria-label="Menu"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
         >
           <span /><span /><span />
         </button>
       </nav>
 
-      <div className={`mobile-menu${menuOpen ? ' open' : ''}`}>
-        <NavLink to="/"      onClick={close}>Home</NavLink>
+      <div
+        ref={menuRef}
+        id="mobile-navigation"
+        className={`mobile-menu${menuOpen ? ' open' : ''}`}
+        role="navigation"
+        aria-label="Mobile navigation"
+        aria-hidden={!menuOpen}
+      >
+        <NavLink ref={firstMenuLinkRef} to="/"      onClick={close}>Home</NavLink>
         <NavLink to="/work"  onClick={close}>Work</NavLink>
         <NavLink to="/art"   onClick={close}>Art</NavLink>
         <NavLink to="/about" onClick={close}>About</NavLink>

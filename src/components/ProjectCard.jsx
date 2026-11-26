@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 
-export function ProjectCard({ project, featured = false }) {
+export function ProjectCard({ project }) {
   const {
     wide,
     year,
@@ -13,8 +13,6 @@ export function ProjectCard({ project, featured = false }) {
     caseStudy,
     paper,
     pmSignal,
-    ph,
-    phEls,
     img,
     cat,
     id,
@@ -23,17 +21,17 @@ export function ProjectCard({ project, featured = false }) {
   return (
     <article
       id={id}
-      className={`project-card${wide && featured ? ' card-wide' : ''}`}
+      className={`project-card${wide ? ' card-wide' : ''}`}
       data-cat={cat}
     >
-      <div className="card-img">
-        {img
-          ? <img src={img} alt={title} loading="lazy" />
-          : <div className={`ph ${ph}`}>{phEls}</div>
-        }
-        <div className="card-year">{year}</div>
-      </div>
+      {img && (
+        <div className="card-img">
+          <img src={img} alt={title} loading="lazy" />
+          <div className="card-year">{year}</div>
+        </div>
+      )}
       <div className="card-body">
+        {!img && <p className="card-year-inline">{year}</p>}
         <div className="card-tags">
           {tags.map(t => <span key={t.label} className={`tag ${t.cls}`}>{t.label}</span>)}
         </div>
