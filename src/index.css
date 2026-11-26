@@ -314,6 +314,11 @@ ul { list-style: none; }
   font-size: clamp(16px, 2vw, 21px); font-weight: 300;
   color: var(--text-2); line-height: 1.7; max-width: 540px; margin-bottom: 2rem;
 }
+.about-copy {
+  font-size: clamp(15px, 1.6vw, 17px);
+  color: var(--text-2); line-height: 1.8; max-width: 540px; margin-bottom: 2rem;
+}
+.about-copy p + p { margin-top: 1rem; }
 .about-hero-photo {
   width: 100%; aspect-ratio: 3/4;
   object-fit: cover; object-position: top;

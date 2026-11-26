@@ -28,13 +28,20 @@ export default function About() {
         <div>
           <h1 className="big-name">Hi, I'm<br />Denish<span style={{ color: 'var(--accent)' }}>.</span></h1>
           <p className="about-tagline">
-            Software engineer, product designer, and visual artist.
+            Software engineer, product designer, and occasional painter.
           </p>
-          <p style={{ fontSize: 'clamp(15px,1.6vw,17px)', color: 'var(--text-2)', lineHeight: 1.8, maxWidth: 540, marginBottom: '1.5rem' }}>
-            I grew up in New Jersey and studied Computer Science at Princeton, with a minor
-            in Statistics &amp; Machine Learning. I now work in software engineering, with
-            projects across product design, research, and visual art.
-          </p>
+          <div className="about-copy">
+            <p>
+              I grew up in New Jersey and found myself at Princeton studying Computer Science
+              with a minor in Statistics &amp; Machine Learning. That&apos;s not a flex; it&apos;s
+              a confession: I genuinely cannot pick a lane.
+            </p>
+            <p>
+              I believe the most interesting work happens at the edges of disciplines. Code and
+              design aren&apos;t opposites; they&apos;re the same impulse: take something messy and
+              make it clear, useful, and maybe beautiful.
+            </p>
+          </div>
           <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
             <Link to="/work" className="btn btn-primary">Browse projects →</Link>
           </div>

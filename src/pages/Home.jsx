@@ -26,8 +26,8 @@ export default function Home() {
           </h1>
           <p className="hero-sub">
             I studied Computer Science at Princeton and now work in software engineering.
-            My projects include research with content moderators, participant-controlled
-            data donation, and AI workflows.
+            My work moves between content-moderator research, participant-controlled data
+            donation, and AI workflows. I still haven&apos;t picked a lane.
           </p>
           <div className="hero-ctas">
             <Link to="/work" className="btn btn-primary">Browse the project index</Link>
