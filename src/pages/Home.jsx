@@ -1,371 +1,111 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ParticleCanvas } from '../components/ParticleCanvas.jsx'
-import { ProjectCard } from '../components/ProjectCard.jsx'
+import { ProjectIndex } from '../components/ProjectIndex.jsx'
 import { PROJECTS } from '../data/content.jsx'
 
 gsap.registerPlugin(ScrollTrigger)
 
-/* ── helpers ─────────────────────────────────────────── */
-function splitChars(text) {
-  return text.split('').map((ch, i) => (
-    <span key={i} className="hero-title-char" style={{ display: 'inline-block' }}>
-      {ch === ' ' ? ' ' : ch}
-    </span>
-  ))
-}
-
-/* ── page ────────────────────────────────────────────── */
-const ROTATE_WORDS = ['software engineer', 'product designer', 'visual artist']
-const FEATURED = ['acmu', 'thesis', 'verisk']
+const FEATURED_IDS = ['acmu', 'thesis', 'verisk']
+const DONATION_STEPS = [
+  { title: 'Consent', detail: 'Set expectations before sharing.' },
+  { title: 'Upload', detail: 'Choose a conversation to contribute.' },
+  { title: 'Review', detail: 'Read it in context before making a decision.' },
+  { title: 'Redact', detail: 'Review flagged personal information.' },
+  { title: 'Export', detail: 'Prepare the selected data for donation.' },
+  { title: 'Donate', detail: 'Choose whether to contribute the data.' },
+]
 
 export default function Home() {
-  const [wordIdx, setWordIdx] = useState(0)
-  const wordRef    = useRef()
-  const heroRef    = useRef()
+  const pageRef = useRef(null)
+  const featuredProjects = PROJECTS.filter(project => FEATURED_IDS.includes(project.id))
 
-  /* ── Word rotator ── */
   useEffect(() => {
-    const interval = setInterval(() => {
-      const el = wordRef.current
-      if (!el) return
-      gsap.to(el, { opacity: 0, y: -10, duration: 0.3, ease: 'power2.in',
-        onComplete: () => {
-          setWordIdx(i => (i + 1) % ROTATE_WORDS.length)
-          gsap.fromTo(el, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' })
-        }
-      })
-    }, 2200)
-    return () => clearInterval(interval)
-  }, [])
-
-  /* ── Hero entrance (runs after loader) ── */
-  useEffect(() => {
-    const delay = sessionStorage.getItem('loaded') ? 0.1 : 2.2
-
-    const tl = gsap.timeline({ delay })
-    tl.to('.hero-eyebrow', { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' })
-      .fromTo('.hero-title-char',
-        { y: '110%' },
-        { y: '0%', stagger: 0.022, duration: 0.75, ease: 'power3.out' },
-        '-=0.4'
+    const context = gsap.context(() => {
+      gsap.fromTo('.home-hero-content > *',
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, stagger: 0.1, duration: 0.7, ease: 'power3.out' }
       )
-      .to('.hero-tagline', { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, '-=0.3')
-      .to('.hero-sub',     { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, '-=0.35')
-      .to('.hero-ctas',    { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, '-=0.3')
-
-    return () => tl.kill()
-  }, [])
-
-  /* ── ScrollTrigger section reveals ── */
-  useEffect(() => {
-    /* Clip-path reveal for section titles */
-    gsap.utils.toArray('.section-title').forEach(el => {
-      gsap.fromTo(el,
-        { clipPath: 'inset(0 0 100% 0)', opacity: 0 },
+      gsap.fromTo('.project-index-item',
+        { opacity: 0, y: 24 },
         {
-          clipPath: 'inset(0 0 0% 0)', opacity: 1,
-          duration: 1.1, ease: 'power4.out',
-          scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+          opacity: 1, y: 0, stagger: 0.08, duration: 0.6, ease: 'power3.out',
+          scrollTrigger: { trigger: '.project-index', start: 'top 85%', once: true },
         }
       )
-    })
+    }, pageRef)
 
-    /* Clip-path reveal for section labels */
-    gsap.utils.toArray('.section-label').forEach(el => {
-      gsap.fromTo(el,
-        { clipPath: 'inset(0 100% 0 0)', opacity: 0 },
-        {
-          clipPath: 'inset(0 0% 0 0)', opacity: 1,
-          duration: 0.75, ease: 'power3.out',
-          scrollTrigger: { trigger: el, start: 'top 92%', once: true },
-        }
-      )
-    })
-
-    /* Fade-up for generic st-reveal blocks */
-    gsap.utils.toArray('.st-reveal').forEach(el => {
-      gsap.fromTo(el,
-        { opacity: 0, y: 50 },
-        {
-          opacity: 1, y: 0,
-          duration: 1.0, ease: 'power3.out',
-          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
-          delay: Number(el.dataset.delay || 0),
-        }
-      )
-    })
-
-    /* Parallax on hero wrap while scrolling */
-    gsap.to(heroRef.current, {
-      yPercent: 10,
-      ease: 'none',
-      scrollTrigger: { trigger: heroRef.current, start: 'top top', end: 'bottom top', scrub: true },
-    })
-
-    /* Marquee speed-up on scroll */
-    ScrollTrigger.create({
-      trigger: '.marquee-section',
-      start: 'top bottom',
-      end: 'bottom top',
-      onUpdate: self => {
-        const spd = 28 - self.getVelocity() * 0.003
-        const el = document.querySelector('.marquee-track')
-        if (el) el.style.animationDuration = `${Math.max(8, spd)}s`
-      },
-    })
-
-    /* "What I make" panels - clip-path slide in from left */
-    gsap.fromTo('.what-panel',
-      { clipPath: 'inset(0 100% 0 0)', opacity: 0 },
-      {
-        clipPath: 'inset(0 0% 0 0)', opacity: 1,
-        stagger: 0.15, duration: 1.0, ease: 'power4.out',
-        scrollTrigger: { trigger: '.what-grid', start: 'top 82%', once: true },
-      }
-    )
-
-    /* Project cards - stagger with rotation */
-    gsap.fromTo('.project-card',
-      { opacity: 0, y: 60, rotateX: 8 },
-      {
-        opacity: 1, y: 0, rotateX: 0,
-        stagger: 0.1, duration: 0.95, ease: 'power3.out',
-        transformPerspective: 1000,
-        scrollTrigger: { trigger: '.projects-grid', start: 'top 84%', once: true },
-      }
-    )
-
-    /* 3D tilt on project cards */
-    const cards = document.querySelectorAll('.project-card')
-    const cleanupFns = []
-    cards.forEach(card => {
-      const onMove = e => {
-        const r = card.getBoundingClientRect()
-        const x = (e.clientX - r.left) / r.width  - 0.5
-        const y = (e.clientY - r.top)  / r.height - 0.5
-        gsap.to(card, {
-          rotateY: x * 14, rotateX: -y * 8,
-          transformPerspective: 900, duration: 0.45, ease: 'power2.out',
-        })
-      }
-      const onLeave = () => {
-        gsap.to(card, { rotateY: 0, rotateX: 0, duration: 0.7, ease: 'elastic.out(1, 0.4)' })
-      }
-      card.addEventListener('mousemove', onMove)
-      card.addEventListener('mouseleave', onLeave)
-      cleanupFns.push(() => { card.removeEventListener('mousemove', onMove); card.removeEventListener('mouseleave', onLeave) })
-    })
-
-    /* Magnetic buttons */
-    const btns = document.querySelectorAll('.btn-primary, .btn-outline')
-    const magnetCleanup = []
-    btns.forEach(btn => {
-      const onMove = e => {
-        const r = btn.getBoundingClientRect()
-        const dx = e.clientX - (r.left + r.width  / 2)
-        const dy = e.clientY - (r.top  + r.height / 2)
-        gsap.to(btn, { x: dx * 0.22, y: dy * 0.22, duration: 0.4, ease: 'power2.out' })
-      }
-      const onLeave = () => gsap.to(btn, { x: 0, y: 0, duration: 0.6, ease: 'elastic.out(1, 0.5)' })
-      btn.addEventListener('mousemove', onMove)
-      btn.addEventListener('mouseleave', onLeave)
-      magnetCleanup.push(() => { btn.removeEventListener('mousemove', onMove); btn.removeEventListener('mouseleave', onLeave) })
-    })
-
-    /* About photo parallax */
-    gsap.to('.about-photo-wrap', {
-      yPercent: -8,
-      ease: 'none',
-      scrollTrigger: { trigger: '.about-teaser', start: 'top bottom', end: 'bottom top', scrub: true },
-    })
-
-    return () => {
-      ScrollTrigger.getAll().forEach(t => t.kill())
-      cleanupFns.forEach(fn => fn())
-      magnetCleanup.forEach(fn => fn())
-    }
+    return () => context.revert()
   }, [])
-
-  const featured = PROJECTS.filter(p => FEATURED.includes(p.id))
-
-  const MARQUEE = [
-    'Software Engineering', 'Product Design', 'HCI Research',
-    'Visual Art', 'Architecture', 'Princeton University',
-    'Figma', 'React · TypeScript', 'Generative AI',
-    'Computer Science', 'Statistics & Machine Learning'
-  ]
 
   return (
-    <>
-      {/* ── ambient ── */}
+    <div ref={pageRef}>
       <div className="hero-ambient-1" />
-      <div className="hero-ambient-2" />
-
-      {/* ── HERO ── */}
-      <div className="hero-wrap" ref={heroRef}>
+      <div className="hero-wrap">
         <ParticleCanvas />
-
-        <div className="hero">
-          {/* left */}
-          <div className="hero-left">
-            <p className="hero-eyebrow">
-              <span className="eyebrow-dot" />
-              Software Engineer &nbsp;·&nbsp; Product Designer &nbsp;·&nbsp; Artist
-            </p>
-
-            <h1 className="hero-title" aria-label="Denish Patel">
-              <span className="hero-title-line">{splitChars('Denish')}</span>
-              <span className="hero-title-line">{splitChars('Patel.')}</span>
+        <header className="hero home-hero">
+          <div className="hero-left home-hero-content">
+            <p className="hero-eyebrow">Denish Patel / Selected work</p>
+            <h1 className="hero-title">
+              <span className="hero-title-line">Software and research</span>
+              <span className="hero-title-line">about people&apos;s data.</span>
             </h1>
-
-            <p className="hero-tagline">
-              <span>I am a&nbsp;</span>
-              <span className="tagline-word" ref={wordRef}>{ROTATE_WORDS[wordIdx]}</span>
-            </p>
-
             <p className="hero-sub">
-              My work spans software engineering, product design, HCI research, and visual art.
+              I studied Computer Science at Princeton and now work in software engineering.
+              My projects include research with content moderators, participant-controlled
+              data donation, and AI workflows.
             </p>
-
             <div className="hero-ctas">
-              <Link to="/work" className="btn btn-primary">View My Work →</Link>
-              <Link to="/about" className="btn btn-outline">About Me</Link>
+              <Link to="/work" className="btn btn-primary">Browse the project index</Link>
             </div>
-
           </div>
-
-        </div>
-
+        </header>
       </div>
 
-      {/* ── MARQUEE ── */}
-      <div className="marquee-section">
-        <div className="marquee-track">
-          {[...MARQUEE, ...MARQUEE].map((item, i) => (
-            <span key={i} className={`marquee-item${i % (MARQUEE.length + 1) === 0 ? ' hi' : ''}`}>
-              {i % (MARQUEE.length + 1) === 0 ? '✦' : item}
-            </span>
+      <section className="section evidence-section" aria-labelledby="selected-work-title">
+        <div className="evidence-heading">
+          <p className="section-label">Selected work</p>
+          <h2 className="section-title" id="selected-work-title">Projects and research</h2>
+        </div>
+        <ProjectIndex projects={featuredProjects} />
+        <Link to="/work" className="evidence-all-link">See all projects →</Link>
+      </section>
+
+      <section className="section donation-section" aria-labelledby="donation-title">
+        <div className="donation-heading">
+          <p className="section-label">Senior thesis / data donation</p>
+          <h2 className="section-title" id="donation-title">
+            Participant control, from consent to donation
+          </h2>
+          <p className="section-desc">
+            The thesis explores a participant experience for sharing sensitive AI
+            conversation data, with review and redaction before donation.
+          </p>
+        </div>
+        <ol className="donation-rail">
+          {DONATION_STEPS.map(step => (
+            <li className="donation-step" key={step.title}>
+              <h3>{step.title}</h3>
+              <p>{step.detail}</p>
+            </li>
           ))}
-        </div>
-      </div>
+        </ol>
+        <a
+          className="donation-paper-link"
+          href="/papers/thesis-ai-companionship-data-donation.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Read the thesis paper ↗
+        </a>
+      </section>
 
-      {/* ── WHAT I MAKE ── */}
-      <div className="what-section section st-reveal">
-        <p className="section-label">What I make</p>
-        <h2 className="section-title">Three ways<br />I show up</h2>
-        <div className="what-grid" style={{ marginTop: '3rem' }}>
-          <div className="what-panel">
-            <div className="what-icon">
-              <svg width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.814a.5.5 0 0 1-.62-.62l.814-2.872a2 2 0 0 1 .506-.854z"/></svg>
-            </div>
-            <span className="what-label design">Design</span>
-            <h3 className="what-title">Products<br />people love</h3>
-            <p className="what-desc">
-              I run user research, sketch wireframes, and ship Figma prototypes that
-              go straight to development. Good design is invisible - great design
-              solves problems before users notice them.
-            </p>
-            <div className="what-skills">
-              {['Figma', 'User Research', 'Wireframing', 'HCI'].map(s => (
-                <span key={s} className="what-skill">{s}</span>
-              ))}
-            </div>
-          </div>
-
-          <div className="what-panel eng-panel">
-            <div className="what-icon">
-              <svg width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            </div>
-            <span className="what-label eng">Engineering</span>
-            <h3 className="what-title">Software<br />that ships</h3>
-            <p className="what-desc">
-              From agentic AI workflows at Verisk to full-stack Princeton course
-              projects, I write code that actually runs in production. TypeScript,
-              React, Python, AWS - I pick the right tool for the job.
-            </p>
-            <div className="what-skills">
-              {['React', 'TypeScript', 'Python', 'AWS Bedrock'].map(s => (
-                <span key={s} className="what-skill">{s}</span>
-              ))}
-            </div>
-          </div>
-
-          <div className="what-panel art-panel">
-            <div className="what-icon">
-              <svg width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-            </div>
-            <span className="what-label art">Art</span>
-            <h3 className="what-title">Craft &amp;<br />creativity</h3>
-            <p className="what-desc">
-              The same eye that makes a compelling painting makes a compelling UI.
-              I bring that aesthetic sensibility to everything I build.
-            </p>
-            <div className="what-skills">
-              {['Oil Painting', 'Digital Art', 'Architecture', 'Procreate'].map(s => (
-                <span key={s} className="what-skill">{s}</span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* ── SELECTED WORK ── */}
-      <div className="section" style={{ borderTop: '1px solid var(--border)', paddingTop: 'clamp(80px,10vw,140px)' }}>
-        <div className="work-header st-reveal">
-          <div>
-            <p className="section-label">Selected Work</p>
-            <h2 className="section-title">What I've built<br />&amp; designed</h2>
-          </div>
-          <Link to="/work" className="btn btn-outline">View All Projects →</Link>
-        </div>
-        <div className="projects-grid">
-          {featured.map(p => <ProjectCard key={p.id} project={p} />)}
-        </div>
-      </div>
-
-      {/* ── ABOUT TEASER ── */}
-      <div className="about-teaser section">
-        <div className="about-teaser-grid">
-          <div className="about-photo-wrap st-reveal">
-            <img src="/images/images/Denish.jpg" alt="Denish Patel" className="about-photo" />
-            <div className="about-photo-deco" />
-          </div>
-          <div className="about-text st-reveal" data-delay="0.15">
-            <p className="section-label">About Me</p>
-            <h2 className="section-title" style={{ marginBottom: '1.5rem' }}>
-              Engineer.<br />Designer.<br /><em style={{ fontStyle: 'italic', color: 'var(--accent)' }}>Artist.</em>
-            </h2>
-            <p>
-              I studied Computer Science at <strong>Princeton University</strong> and now work
-              in software engineering. My projects include user research, interface design,
-              code, and visual art.
-            </p>
-            <div className="role-chips">
-              {['Statistics & ML Minor', 'AI Research'].map(r => (
-                <span key={r} className="role-chip">{r}</span>
-              ))}
-            </div>
-            <Link to="/about" className="btn btn-outline">Full story →</Link>
-          </div>
-        </div>
-      </div>
-
-      {/* ── CONTACT CTA ── */}
-      <div className="contact-section section st-reveal">
-        <p className="section-label">Let's Connect</p>
-        <h2 className="section-title">Get in touch</h2>
-        <div className="contact-links">
-          <a href="mailto:dp9798@alumni.princeton.edu" className="contact-item">
-            <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            dp9798@alumni.princeton.edu
-          </a>
-          <a href="https://linkedin.com/in/denishpatel13" className="contact-item" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-          <a href="https://github.com/Denish2003" className="contact-item" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        </div>
-      </div>
-    </>
+      <section className="section home-contact" aria-labelledby="contact-title">
+        <h2 className="section-title" id="contact-title">Get in touch</h2>
+        <a href="mailto:dp9798@alumni.princeton.edu">Email Denish ↗</a>
+      </section>
+    </div>
   )
 }

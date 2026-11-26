@@ -15,7 +15,7 @@ export function Cursor() {
     const onLeave = () => { dot.classList.add('hidden'); ring.classList.add('hidden') }
     const onEnter = () => { dot.classList.remove('hidden'); ring.classList.remove('hidden') }
 
-    const HOVER_SEL = 'a, button, [data-hover], .project-card, .gallery-item, .filter-btn, .role-chip, .what-panel'
+    const HOVER_SEL = 'a, button, [data-hover], .gallery-item, .filter-btn'
     const onOver = e => { if (e.target.closest(HOVER_SEL)) ring.classList.add('hovered') }
     const onOut  = e => { if (e.target.closest(HOVER_SEL)) ring.classList.remove('hovered') }
 
