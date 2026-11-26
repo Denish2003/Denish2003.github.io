@@ -4,6 +4,8 @@ The portfolio uses an evidence index: projects are records to inspect, not decor
 cards. Keep the existing dark canvas, orange wordmark accent, real project imagery, and
 two-family type system. Use color to distinguish project disciplines only where that
 distinction helps scanning.
+Use screenshots of the work itself when available; a client logo is not a substitute for
+project evidence.
 
 ## Color
 

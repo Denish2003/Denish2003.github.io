@@ -16,7 +16,7 @@ export const PROJECTS = [
     tags: [{ label: 'Product Design', cls: '' }, { label: 'Full-Stack', cls: 'eng' }, { label: 'Research', cls: 'research' }],
     title: 'AI Companionship Data Donation Platform',
     desc: 'Senior thesis advised by Prof. Manoel Horta Ribeiro. Designed a participant experience for sensitive AI conversation data, from consent and upload through review, redaction, export, and donation. The review interface uses a conversation format with inline PII flagging.',
-    img: '/images/images/thesis.png',
+    img: '/images/projects/thesis/home_1.png',
     paper: { label: 'Read thesis paper', href: '/papers/thesis-ai-companionship-data-donation.pdf' },
     cat: 'design',
   },
@@ -26,7 +26,6 @@ export const PROJECTS = [
     tags: [{ label: 'Engineering', cls: 'eng' }, { label: 'Generative AI', cls: 'eng' }, { label: 'AWS Bedrock', cls: '' }, { label: 'Streamlit', cls: '' }],
     title: 'Agentic AI Data Standardization - Verisk Analytics',
     desc: 'Software Engineering Intern on the Generative AI team. Built an agentic AI workflow with AWS Bedrock, S3, and Streamlit. Worked with end users to shape the interface around their review process.',
-    img: '/images/images/verisk.webp',
     cat: 'eng',
   },
   {
