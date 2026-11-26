@@ -36,9 +36,13 @@ hierarchy. Text contrast is at least 4.5:1 against its rendered surface.
 | `--type-base` | `1rem` | Default text |
 | `--type-lg` | `1.125rem` | Introductory text |
 | `--type-xl` | `1.25rem` | Small headings |
+| `--type-display` | `clamp(2.75rem, 5vw, 4.5rem)` | Page headings |
+| `--type-heading` | `clamp(2rem, 4vw, 3.5rem)` | Section headings |
+| `--type-record` | `clamp(1.25rem, 2.2vw, 1.75rem)` | Project titles |
 
 Large headings use responsive `clamp()` values in the stylesheet. Do not add a third
-decorative font or use monospace as ornament.
+decorative font or use monospace as ornament. Labels use sentence case and do not rely on
+tracking or all-caps for hierarchy.
 
 ## Spacing and layout
 
