@@ -62,9 +62,6 @@ export default function Art() {
 
   return (
     <>
-      <div className="hero-ambient-1" />
-      <div className="hero-ambient-2" />
-
       {lightboxItem && (
         <div
           className="lightbox"

@@ -21,6 +21,9 @@ distinction helps scanning.
 
 Use the text tokens for readable content; do not use dimmed text as a substitute for
 hierarchy. Text contrast is at least 4.5:1 against its rendered surface.
+Use orange for identity and primary actions, indigo for engineering labels, and teal for
+research labels. Reserve raised surfaces for interactive controls or content that needs
+to be grouped; project records and skill categories stay unboxed.
 
 ## Typography
 
@@ -68,7 +71,7 @@ values may use `clamp()` when they describe a layout transition.
 | --- | --- | --- |
 | `--radius-control` | `0.25rem` | Small controls |
 | `--radius-small` | `0.5rem` | Small media corners |
-| `--radius-card` | `0.875rem` | Grouped surfaces |
+| `--radius-card` | `0.875rem` | Portraits, art tiles, and grouped action links |
 | `--radius-pill` | `999px` | Existing pill controls |
 | `--ease` | `cubic-bezier(0.16, 1, 0.3, 1)` | Existing interaction easing |
 | `--duration-fast` | `0.15s` | Brief feedback |

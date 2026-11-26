@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ParticleCanvas } from '../components/ParticleCanvas.jsx'
 import { ProjectIndex } from '../components/ProjectIndex.jsx'
 import { PROJECTS } from '../data/content.jsx'
 
@@ -42,27 +41,23 @@ export default function Home() {
 
   return (
     <div ref={pageRef}>
-      <div className="hero-ambient-1" />
-      <div className="hero-wrap">
-        <ParticleCanvas />
-        <header className="hero home-hero">
-          <div className="hero-left home-hero-content">
-            <p className="hero-eyebrow">Denish Patel / Selected work</p>
-            <h1 className="hero-title">
-              <span className="hero-title-line">Software and research</span>
-              <span className="hero-title-line">about people&apos;s data.</span>
-            </h1>
-            <p className="hero-sub">
-              I studied Computer Science at Princeton and now work in software engineering.
-              My projects include research with content moderators, participant-controlled
-              data donation, and AI workflows.
-            </p>
-            <div className="hero-ctas">
-              <Link to="/work" className="btn btn-primary">Browse the project index</Link>
-            </div>
+      <header className="hero home-hero">
+        <div className="hero-left home-hero-content">
+          <p className="hero-eyebrow">Denish Patel / Selected work</p>
+          <h1 className="hero-title">
+            <span className="hero-title-line">Software and research</span>
+            <span className="hero-title-line">about people&apos;s data.</span>
+          </h1>
+          <p className="hero-sub">
+            I studied Computer Science at Princeton and now work in software engineering.
+            My projects include research with content moderators, participant-controlled
+            data donation, and AI workflows.
+          </p>
+          <div className="hero-ctas">
+            <Link to="/work" className="btn btn-primary">Browse the project index</Link>
           </div>
-        </header>
-      </div>
+        </div>
+      </header>
 
       <section className="section evidence-section" aria-labelledby="selected-work-title">
         <div className="evidence-heading">

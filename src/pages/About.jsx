@@ -63,8 +63,6 @@ export default function About() {
 
   return (
     <>
-      <div className="hero-ambient-1" />
-
       {/* Hero */}
       <div className="about-hero">
         <div>

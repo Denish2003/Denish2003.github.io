@@ -6,7 +6,11 @@ export function ProjectIndex({ projects }) {
           <article className={`project-record${project.img ? ' has-image' : ''}`}>
             <div className="project-record-meta">
               <span>{project.year}</span>
-              <span>{project.tags.map(tag => tag.label).join(' · ')}</span>
+              <div className="project-record-types">
+                {project.tags.map(tag => (
+                  <span className={`project-type ${tag.cls}`} key={tag.label}>{tag.label}</span>
+                ))}
+              </div>
             </div>
             <div className="project-record-content">
               <h3>{project.title}</h3>
