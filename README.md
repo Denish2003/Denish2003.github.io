@@ -1,6 +1,6 @@
 # Denish Patel Portfolio
 
-Vite + React portfolio deployed through GitHub Pages from the generated `docs/` folder.
+Vite + React portfolio deployed to GitHub Pages with GitHub Actions.
 
 ## Quick Start
 
@@ -15,7 +15,8 @@ npm run dev
 npm run build
 ```
 
-The build output is written to `docs/` because this repository is configured for GitHub Pages.
+The build output is written to `docs/`. The GitHub Actions workflow builds and deploys this
+output when changes are pushed to `main`; generated files are ignored and should not be committed.
 
 ## Project Structure
 
@@ -25,7 +26,7 @@ The build output is written to `docs/` because this repository is configured for
 - `src/pages/` - route-level pages.
 - `public/images/` - source image assets copied into production builds.
 - `public/papers/` - project PDFs linked from project cards.
-- `docs/` - generated production build for GitHub Pages.
+- `.github/workflows/pages.yml` - production build and GitHub Pages deployment.
 
 ## Adding A Project Paper
 
