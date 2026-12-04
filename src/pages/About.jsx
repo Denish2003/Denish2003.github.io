@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { TIMELINE } from '../data/content.jsx'
+import { TIMELINE } from '../data/content.js'
 
 const SKILLS = [
   {

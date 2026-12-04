@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
-import { ART_ITEMS } from '../data/content.jsx'
+import { ART_ITEMS } from '../data/content.js'
 
 const FILTERS = [
   { id: 'all',          label: 'All' },

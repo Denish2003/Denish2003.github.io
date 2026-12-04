@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
-import { CASE_STUDIES } from '../data/content.jsx'
+import { CASE_STUDIES } from '../data/content.js'
 
 export default function CaseStudy() {
   const { id } = useParams()

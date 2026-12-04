@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ProjectIndex } from '../components/ProjectIndex.jsx'
-import { PROJECTS } from '../data/content.jsx'
+import { PROJECTS } from '../data/content.js'
 
 const FEATURED_IDS = ['acmu', 'thesis', 'verisk']
 const DONATION_STEPS = [

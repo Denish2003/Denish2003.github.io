@@ -23,9 +23,12 @@ routes display an in-app not-found page.
 ## Project Structure
 
 - `src/` - React application source.
-- `src/data/content.jsx` - portfolio content, project metadata, timeline, and art inventory.
+- `src/main.jsx` - application entry point.
+- `src/App.jsx` - route configuration and application shell.
+- `src/data/content.js` - portfolio content, project metadata, timeline, and art inventory.
 - `src/components/` - shared UI components.
 - `src/pages/` - route-level pages.
+- `src/remotion/` - Remotion compositions used by the hero animation.
 - `public/images/` - source image assets copied into production builds.
 - `public/papers/` - project PDFs linked from project cards.
 - `docs/` - generated production build for GitHub Pages.
@@ -33,7 +36,7 @@ routes display an in-app not-found page.
 ## Adding A Project Paper
 
 1. Add the PDF to `public/papers/`.
-2. Add a `paper` object to the matching project in `src/data/content.jsx`:
+2. Add a `paper` object to the matching project in `src/data/content.js`:
 
 ```js
 paper: {

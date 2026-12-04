@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ProjectIndex } from '../components/ProjectIndex.jsx'
-import { PROJECTS } from '../data/content.jsx'
+import { PROJECTS } from '../data/content.js'
 
 const FILTERS = [
   { id: 'all', label: 'All projects' },
