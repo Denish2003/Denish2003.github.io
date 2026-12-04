@@ -464,8 +464,7 @@ ul { list-style: none; }
 }
 .footer-logo span { color: var(--accent); }
 .footer-copy { font-size: var(--type-sm); color: var(--muted); margin-top: 4px; }
-.footer-links { display: flex; gap: 1.5rem; align-items: center; }
-.footer-links { flex-wrap: wrap; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; }
 .footer-links a { font-size: var(--type-md); color: var(--muted); transition: color 0.2s; }
 .footer-links a:hover { color: var(--text); }
 .not-found-page {
