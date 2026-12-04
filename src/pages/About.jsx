@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { TIMELINE } from '../data/content.js'
+import { CONTACT_LINKS } from '../data/links.js'
 
 const SKILLS = [
   {
@@ -120,16 +121,16 @@ export default function About() {
       <div className="contact-section section">
         <h2 className="section-title">Contact</h2>
         <div className="contact-links">
-          <a href="mailto:dp9798@alumni.princeton.edu" className="contact-item">
+          <a href={CONTACT_LINKS.email.href} className="contact-item">
             <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            dp9798@alumni.princeton.edu
+            {CONTACT_LINKS.email.address}
           </a>
           <a href="tel:+19293719720" className="contact-item">
             <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             +1 (929) 371-9720
           </a>
-          <a href="https://linkedin.com/in/denishpatel13" className="contact-item" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-          <a href="https://github.com/Denish2003" className="contact-item" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href={CONTACT_LINKS.linkedin.href} className="contact-item" target="_blank" rel="noopener noreferrer">{CONTACT_LINKS.linkedin.label} ↗</a>
+          <a href={CONTACT_LINKS.github.href} className="contact-item" target="_blank" rel="noopener noreferrer">{CONTACT_LINKS.github.label} ↗</a>
         </div>
       </div>
     </>

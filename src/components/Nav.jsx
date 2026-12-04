@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink } from 'react-router-dom'
+import { CONTACT_LINKS } from '../data/links.js'
 
 export function Nav() {
   const menuButtonRef = useRef(null)
@@ -64,9 +65,9 @@ export function Nav() {
         </div>
 
         <div className="nav-right">
-          <a href="https://linkedin.com/in/denishpatel13" className="nav-social" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-          <a href="https://github.com/Denish2003" className="nav-social" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <a href="mailto:dp9798@alumni.princeton.edu" className="nav-social">dp9798@alumni.princeton.edu</a>
+          <a href={CONTACT_LINKS.linkedin.href} className="nav-social" target="_blank" rel="noopener noreferrer">{CONTACT_LINKS.linkedin.label} ↗</a>
+          <a href={CONTACT_LINKS.github.href} className="nav-social" target="_blank" rel="noopener noreferrer">{CONTACT_LINKS.github.label} ↗</a>
+          <a href={CONTACT_LINKS.email.href} className="nav-social">{CONTACT_LINKS.email.address}</a>
         </div>
 
         <button
@@ -94,7 +95,7 @@ export function Nav() {
         <NavLink to="/work"  onClick={close}>Work</NavLink>
         <NavLink to="/art"   onClick={close}>Art</NavLink>
         <NavLink to="/about" onClick={close}>About</NavLink>
-        <a href="mailto:dp9798@alumni.princeton.edu" onClick={close} className="mobile-email">dp9798@alumni.princeton.edu</a>
+        <a href={CONTACT_LINKS.email.href} onClick={close} className="mobile-email">{CONTACT_LINKS.email.address}</a>
       </div>
     </>
   )

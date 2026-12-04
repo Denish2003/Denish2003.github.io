@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { CONTACT_LINKS } from '../data/links.js'
 
 export function Footer() {
   return (
@@ -11,9 +12,9 @@ export function Footer() {
         <Link to="/work">Work</Link>
         <Link to="/art">Art</Link>
         <Link to="/about">About</Link>
-        <a href="https://linkedin.com/in/denishpatel13" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-        <a href="https://github.com/Denish2003" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a href="mailto:dp9798@alumni.princeton.edu">Email Denish ↗</a>
+        <a href={CONTACT_LINKS.linkedin.href} target="_blank" rel="noopener noreferrer">{CONTACT_LINKS.linkedin.label} ↗</a>
+        <a href={CONTACT_LINKS.github.href} target="_blank" rel="noopener noreferrer">{CONTACT_LINKS.github.label} ↗</a>
+        <a href={CONTACT_LINKS.email.href}>{CONTACT_LINKS.email.label} ↗</a>
       </div>
     </footer>
   )
