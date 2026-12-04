@@ -1,7 +1,6 @@
 export const PROJECTS = [
   {
     id: 'acmu',
-    wide: true,
     year: '2025',
     tags: [{ label: 'Product Design', cls: '' }, { label: 'UX Research', cls: 'research' }, { label: 'Figma', cls: '' }, { label: 'HCI', cls: '' }],
     title: 'ACMU - Platform for African Content Moderators',
