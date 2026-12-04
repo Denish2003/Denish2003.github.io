@@ -4,6 +4,7 @@ node_modules/
 # Build cache / Vite internals
 .vite/
 dist/
+docs/
 
 # Environment
 .env
