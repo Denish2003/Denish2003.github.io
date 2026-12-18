@@ -1,47 +1,15 @@
-import { useState } from 'react'
 import { ProjectIndex } from '../components/ProjectIndex.jsx'
+import { ProjectHeading } from '../components/ProjectHeading.jsx'
 import { PROJECTS } from '../data/content.js'
 
-const FILTERS = [
-  { id: 'all', label: 'All projects' },
-  { id: 'design', label: 'Product design' },
-  { id: 'eng', label: 'Engineering' },
-  { id: 'research', label: 'Research' },
-]
-
 export default function Work() {
-  const [activeFilter, setActiveFilter] = useState('all')
-  const visibleProjects = PROJECTS.filter(
-    project => activeFilter === 'all' || project.cat === activeFilter
-  )
-
   return (
     <div>
       <header className="work-hero">
-        <h1 className="big-name">Projects</h1>
-        <p className="section-desc">
-          Projects in product design, software engineering, HCI research, and data science.
-        </p>
-        <div className="work-filter" role="group" aria-label="Filter projects">
-          {FILTERS.map(filter => (
-            <button
-              key={filter.id}
-              className={`filter-btn${activeFilter === filter.id ? ' active' : ''}`}
-              type="button"
-              aria-pressed={activeFilter === filter.id}
-              onClick={() => setActiveFilter(filter.id)}
-            >
-              {filter.label}
-            </button>
-          ))}
-        </div>
+        <ProjectHeading projects={PROJECTS} />
       </header>
-
       <section className="work-projects" aria-label="Project list">
-        {visibleProjects.length > 0
-          ? <ProjectIndex projects={visibleProjects} />
-          : <p className="empty-state">No projects match this filter.</p>
-        }
+        <ProjectIndex projects={PROJECTS} />
       </section>
     </div>
   )

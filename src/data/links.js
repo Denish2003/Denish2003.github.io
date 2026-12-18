@@ -1,4 +1,4 @@
-const EMAIL_ADDRESS = 'dp9798@alumni.princeton.edu'
+const EMAIL_ADDRESS = 'pdenish1213@gmail.com'
 
 export const CONTACT_LINKS = {
   email: {
