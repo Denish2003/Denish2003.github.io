@@ -1,0 +1,138 @@
+@font-face { font-family: 'TNY Barlow'; src: url('/fonts/touring-nyc/barlow-semi-condensed-600-latin.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'TNY Atkinson'; src: url('/fonts/touring-nyc/atkinson-hyperlegible-400-latin.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'TNY Atkinson'; src: url('/fonts/touring-nyc/atkinson-hyperlegible-700-latin.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+.tny-case .case-shell { max-width: var(--max-w); }
+.tny-hero { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(24px, 4vw, 60px); padding: clamp(24px, 4vw, 48px) 0; }
+.tny-hero h1 { font: 700 clamp(2.5rem, 5.5vw, 5.3rem)/.98 var(--font-display); letter-spacing: -.04em; text-wrap: balance; color: var(--text); }
+.tny-deck { max-width: 45ch; margin-top: 1rem; color: var(--text-2); font-size: clamp(1.1rem, 2vw, 1.4rem); line-height: 1.5; }
+.tny-hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.5rem; }
+.tny-text-link { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 4px; }
+.tny-preview, .tny-artifact { min-width: 0; border: 1px solid var(--border-2); background: var(--bg-2); }
+.tny-preview video, .tny-preview picture img, .tny-artifact img { display: block; width: 100%; height: auto; }
+.tny-preview video, .tny-preview picture img { aspect-ratio: 8 / 5; object-fit: contain; background: #24574b; }
+.tny-preview figcaption, .tny-artifact figcaption, .tny-original figcaption, .tny-mobile-study figcaption { padding: .75rem 1rem; color: var(--text-2); font-size: var(--type-sm); line-height: 1.5; text-wrap: pretty; }
+.tny-preview figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .2rem .8rem; padding: .4rem .75rem; }
+.tny-preview figcaption button { min-height: 36px; padding: 0; border: 0; background: transparent; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; font: inherit; cursor: pointer; }
+.tny-facts { display: grid; grid-template-columns: 1.2fr 1.3fr 1.3fr; margin-top: 1.5rem; border-block: 1px solid var(--border-2); }
+.tny-facts > div { display: grid; gap: .35rem; padding: 1rem 1rem 1rem 0; }
+.tny-facts > div + div { border-left: 1px solid var(--border); padding-left: 1.2rem; }
+.tny-facts span { color: var(--muted); font: 600 var(--type-xs)/1.4 var(--font-body); text-transform: uppercase; letter-spacing: .08em; }
+.tny-facts strong { font-size: var(--type-body); font-weight: 600; }
+.tny-section { margin-top: clamp(48px, 7vw, 96px); padding-top: 1.5rem; border-top: 1px solid var(--border-2); scroll-margin-top: calc(var(--nav-h) + 16px); }
+.tny-reading { max-width: 60ch; margin-bottom: 1.5rem; }
+.tny-reading h2 { font: 700 clamp(2rem, 4.5vw, 3.8rem)/1.05 var(--font-display); letter-spacing: -.04em; text-wrap: balance; }
+.tny-reading p { color: var(--text-2); line-height: 1.65; text-wrap: pretty; margin-top: .8rem; }
+.tny-reading:has(+ .tny-original) { margin-bottom: 0; }
+.tny-section:has(> .tny-original) { display: grid; grid-template-columns: 1fr minmax(0, .55fr); align-items: center; gap: clamp(24px, 5vw, 72px); }
+.tny-original { width: min(100%, 330px); padding: 8px; background: var(--paper); color: var(--ink); }
+.tny-original img { display: block; width: 100%; height: auto; }
+.tny-original figcaption { padding: .55rem .2rem .1rem; color: #45483e; }
+.tny-direction-tabs, .tny-state-tabs { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: .9rem; }
+.tny-direction-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tny-direction-tabs button, .tny-state-tabs button { min-height: 44px; border: 1px solid var(--border-2); background: transparent; color: var(--text-2); font: 600 var(--type-sm) var(--font-body); cursor: pointer; }
+.tny-direction-tabs button { display: grid; padding: 0; text-align: left; overflow: hidden; }
+.tny-direction-image { display: block; overflow: hidden; }
+.tny-direction-tabs img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+.tny-direction-label { padding: .65rem; }
+.tny-state-tabs button { padding: .5rem .85rem; }
+.tny-direction-tabs button[aria-pressed='true'], .tny-state-tabs button[aria-pressed='true'] { border-color: var(--accent); color: var(--accent-ink); }
+.tny-direction-tabs button[aria-pressed='true'] .tny-direction-label { color: var(--ink); background: var(--accent); }
+.tny-state-tabs button[aria-pressed='true'] { color: var(--ink); background: var(--accent); }
+.tny-direction-tabs button:hover, .tny-state-tabs button:hover { border-color: var(--accent); }
+.tny-mobile-study { margin-top: 1.5rem; border: 1px solid var(--border-2); background: var(--bg-2); }
+.tny-mobile-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 220px)); justify-content: center; gap: clamp(12px, 3vw, 32px); padding: 1rem; }
+.tny-mobile-pair > div { display: grid; gap: .5rem; align-content: start; }
+.tny-mobile-pair img { display: block; width: 100%; height: auto; border: 1px solid var(--border-2); }
+.tny-mobile-pair span { color: var(--text-2); font-size: var(--type-sm); }
+.tny-style-sheet { border-block: 1px solid var(--border-2); padding: 1.2rem 0; }
+.tny-swatch-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .75rem; }
+.tny-swatch-grid > button {
+  display: grid; align-content: start; gap: .3rem; min-width: 0; padding: 0 0 .35rem;
+  border: 0; background: transparent; color: var(--text); text-align: left; cursor: pointer;
+}
+.tny-swatch { display: block; height: clamp(50px, 7vw, 90px); border: 1px solid var(--border-2); transition: border-color .18s; }
+.tny-swatch-grid > button:hover .tny-swatch { border-color: var(--accent); }
+.tny-copy-status { margin-top: .65rem; color: var(--text-2); font-size: var(--type-xs); }
+.tny-swatch-grid strong { font-size: var(--type-body); }
+.tny-swatch-grid small, .tny-type-sheet small { color: var(--muted); font-size: var(--type-xs); }
+.tny-type-sheet { margin-top: 1.5rem; display: grid; gap: .4rem; }
+.tny-type-sheet strong { font: 600 clamp(1.8rem, 4vw, 3rem)/1 'TNY Barlow', sans-serif; }
+.tny-type-sheet small { font-family: 'TNY Atkinson', sans-serif; font-size: var(--type-body); }
+.tny-implementation { margin: 1.5rem 0 2rem; }
+.tny-implementation .tny-text-link { margin-top: .5rem; }
+.tny-fine { color: var(--muted); font-size: var(--type-sm); }
+.tny-explorer { border: 1px solid var(--border-2); background: var(--bg-2); }
+.tny-explorer-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem 1rem; border-bottom: 1px solid var(--border-2); }
+.tny-explorer-head > span { color: var(--accent-ink); font: 600 var(--type-xs) var(--font-body); text-transform: uppercase; letter-spacing: .12em; }
+.tny-explorer-head button { min-height: 40px; padding: .35rem .7rem; border: 1px solid var(--border-2); color: var(--text); background: transparent; cursor: pointer; }
+.tny-explorer-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); }
+.tny-plot-panel { display: grid; align-content: center; padding: clamp(12px, 2vw, 28px); background: var(--bg-2); min-width: 0; }
+.tny-coordinate-plot { display: block; width: 100%; max-height: 510px; }
+.tny-coordinate-plot text { fill: var(--text-2); font: 11px var(--font-body); }
+.tny-plot-point { cursor: pointer; }
+.tny-point-dot, .tny-point-pulse { transform-box: fill-box; transform-origin: center; }
+.tny-plot-point:hover .tny-point-dot { transform: scale(1.35); stroke: var(--paper); }
+.tny-plot-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1rem; color: var(--text-2); font-size: var(--type-xs); }
+.tny-plot-legend span { display: inline-flex; align-items: center; gap: .4rem; }
+.tny-plot-legend i { width: 9px; height: 9px; border-radius: 50%; }
+.tny-mobile-selection { display: none; }
+.tny-explorer-rail { display: grid; align-content: start; gap: .8rem; padding: clamp(14px, 2vw, 24px); min-width: 0; border-left: 1px solid var(--border-2); }
+.tny-explorer-rail label { display: grid; gap: .35rem; color: var(--text-2); font-size: var(--type-sm); }
+.tny-explorer-rail input, .tny-explorer-rail select { min-width: 0; width: 100%; min-height: 44px; padding: .45rem .6rem; color: var(--text); background: var(--bg); border: 1px solid var(--border-2); font: inherit; }
+.tny-explorer-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.tny-explorer-count { color: var(--accent-ink); font-size: var(--type-sm); }
+.tny-explorer-list { height: 220px; overflow-y: auto; overscroll-behavior: contain; border-block: 1px solid var(--border-2); }
+.tny-explorer-list button { display: grid; gap: .2rem; width: 100%; min-height: 52px; padding: .55rem .65rem; text-align: left; color: var(--text); background: transparent; border: 0; border-bottom: 1px solid var(--border); cursor: pointer; }
+.tny-explorer-list button span, .tny-explorer-detail span { color: var(--text-2); font-size: var(--type-sm); }
+.tny-explorer-list button[aria-selected='true'] { background: var(--accent); color: var(--ink); }
+.tny-explorer-list button[aria-selected='true'] span { color: var(--ink); }
+.tny-explorer-list > p { padding: .8rem; color: var(--text-2); }
+.tny-explorer-detail { display: grid; gap: .25rem; min-height: 64px; padding: .7rem; border: 1px solid var(--border-2); }
+.tny-explorer-note { padding: .8rem 1rem; color: var(--muted); font-size: var(--type-sm); line-height: 1.5; border-top: 1px solid var(--border-2); }
+.tny-explorer-note a { color: var(--accent-ink); text-decoration: underline; }
+.tny-explorer-rail input::placeholder { color: var(--text-2); opacity: 1; }
+.tny-explorer-list { scrollbar-color: var(--border-2) var(--bg); }
+
+.tny-coordinate-plot.is-revealed .tny-borough-shape { animation: tny-boundary-in .5s var(--ease) both; }
+.tny-coordinate-plot.is-revealed .tny-point-dot { animation: tny-point-in .32s var(--ease) var(--point-delay, 0ms) backwards; }
+.tny-point-pulse { animation: tny-point-select .5s var(--ease) both; }
+.tny-point-dot { transition: transform .16s var(--ease), stroke .16s; }
+.tny-artifact img { animation: tny-artifact-in .38s var(--ease) both; }
+.tny-direction-image img { transition: transform .35s var(--ease), filter .25s; }
+.tny-direction-tabs button:hover .tny-direction-image img,
+.tny-direction-tabs button:focus-visible .tny-direction-image img { transform: scale(1.035); }
+.tny-direction-tabs button, .tny-state-tabs button, .tny-explorer-list button,
+.tny-explorer-head button { transition: background-color .18s var(--ease), border-color .18s var(--ease), color .18s var(--ease); }
+.tny-explorer-head button:hover { border-color: var(--accent); color: var(--accent-ink); }
+@keyframes tny-boundary-in { from { opacity: .55; } to { opacity: 1; } }
+@keyframes tny-point-in { from { opacity: .2; transform: scale(.55); } to { opacity: 1; transform: scale(1); } }
+@keyframes tny-point-select { from { opacity: .8; transform: scale(.8); } to { opacity: 0; transform: scale(1.8); } }
+@keyframes tny-artifact-in { from { opacity: .85; clip-path: inset(0 0 0 5%); } to { opacity: 1; clip-path: inset(0); } }
+
+@media (max-width: 700px) {
+  .tny-hero, .tny-explorer-layout, .tny-section:has(> .tny-original), .tny-facts { grid-template-columns: 1fr; }
+  .tny-preview picture img { aspect-ratio: auto; }
+  .tny-facts > div { padding: .7rem 0; }
+  .tny-facts > div + div { border-left: 0; border-top: 1px solid var(--border); padding-left: 0; }
+  .tny-original { width: min(100%, 290px); }
+  .tny-direction-tabs, .tny-swatch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tny-explorer-rail { border-left: 0; border-top: 1px solid var(--border-2); }
+  .tny-plot-panel { padding: 12px; }
+  .tny-mobile-selection { display: grid; gap: .2rem; margin-top: .8rem; padding: .6rem; border: 1px solid var(--border-2); color: var(--text); }
+  .tny-mobile-selection span { color: var(--text-2); font-size: var(--type-sm); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tny-coordinate-plot.is-revealed .tny-borough-shape,
+  .tny-coordinate-plot.is-revealed .tny-point-dot, .tny-point-pulse, .tny-artifact img { animation: none; }
+  .tny-direction-tabs button:hover .tny-direction-image img,
+  .tny-direction-tabs button:focus-visible .tny-direction-image img,
+  .tny-plot-point:hover .tny-point-dot { transform: none; }
+  .tny-point-dot, .tny-direction-image img { transition: none; }
+  .tny-direction-tabs button, .tny-state-tabs button, .tny-explorer-list button,
+  .tny-explorer-head button { transition: none; }
+}
+.tny-type-sheet strong > span {
+  display: inline-block; margin-right: .25em; padding-right: .25em;
+  border-right: 1px solid var(--border-2);
+}

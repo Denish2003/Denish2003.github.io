@@ -6,13 +6,7 @@ node_modules/
 dist/
 docs/
 
-# Environment
-.env
-.env.local
-.env.*.local
-
 # OS
-.DS_Store
 Thumbs.db
 
 # Editor
@@ -31,3 +25,30 @@ pnpm-debug.log*
 *.tsbuildinfo
 
 .claude
+
+# Local design sources and assistant tooling
+/design/
+/.impeccable/
+/.github/skills/impeccable/
+/.github/agents/impeccable-*.agent.md
+/.github/hooks/impeccable.json
+/.agents/
+/.codex/
+/.cursor/
+
+# Local environment and credentials
+.env*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local caches and reports
+.cache/
+coverage/
+*.log
+.DS_Store
+
+# Local product-planning notes
+/PRODUCT.md
