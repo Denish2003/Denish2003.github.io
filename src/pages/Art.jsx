@@ -1,3 +1,4 @@
+import { SparkMark } from '../components/SparkMark.jsx'
 import { watchAnimationVisibility } from '../utils/animationVisibility.js'
 import { useReducedMotion } from '../hooks/useReducedMotion.js'
 import { artThumbnails } from '../data/optimized-media.js'
@@ -223,7 +224,7 @@ export default function Art() {
           <div className="art-ticker-track">
             {[0, 1].map(copy => (
               <div className="art-ticker-group" key={copy}>
-                <span>DRAW IT OUT <b>✳</b> THINK LATER <b>✳</b> KEEP MAKING <b>✳</b> KEEP THE WEIRD ONES <b>✳</b></span>
+                <span>DRAW IT OUT <b><SparkMark /></b> THINK LATER <b><SparkMark /></b> KEEP MAKING <b><SparkMark /></b> KEEP THE WEIRD ONES <b><SparkMark /></b></span>
               </div>
             ))}
           </div>

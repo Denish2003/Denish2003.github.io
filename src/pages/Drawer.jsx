@@ -1,3 +1,4 @@
+import { SparkMark } from '../components/SparkMark.jsx'
 import { lazy, Suspense, useState } from 'react'
 import { ArrowUpRight } from '../components/ArrowUpRight.jsx'
 import FreeCanvas from '../components/FreeCanvas.jsx'
@@ -130,7 +131,7 @@ function DrawerPiece({ item, readingView = false }) {
       <aside data-ink-record className={`drawer-piece drawer-piece-note drawer-piece-${item.size}`} data-tone={item.tone} aria-label="Personal margin note">
         <span>{item.marker}</span>
         <p>{item.text}</p>
-        <i aria-hidden="true">✳</i>
+        <i aria-hidden="true"><SparkMark /></i>
       </aside>
     )
   }
@@ -187,7 +188,7 @@ export default function Drawer() {
             <p>A place to keep the pieces, notes, and experiments I want to come back to.</p>
           </div>
         </div>
-        <div className="junk-drawer-page-rule"><span>PERSONAL ARCHIVE</span><i aria-hidden="true">✳</i><span>WRITING / PHOTOGRAPHY / NOTES</span></div>
+        <div className="junk-drawer-page-rule"><span>PERSONAL ARCHIVE</span><i aria-hidden="true"><SparkMark /></i><span>WRITING / PHOTOGRAPHY / NOTES</span></div>
       </header>
 
       <section className="junk-drawer-page-content" aria-label="Personal fragments">

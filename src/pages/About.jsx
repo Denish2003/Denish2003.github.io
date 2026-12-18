@@ -1,3 +1,4 @@
+import { SparkMark } from '../components/SparkMark.jsx'
 import { watchAnimationVisibility } from '../utils/animationVisibility.js'
 import { useReducedMotion } from '../hooks/useReducedMotion.js'
 import { useRef } from 'react'
@@ -183,7 +184,7 @@ export default function About() {
         <div className="about-marquee-track">
           {[0, 1].map(copy => (
             <div className="about-marquee-group" key={copy}>
-              <span>CODE <b>✳</b> DRAW <b>✳</b> QUESTION <b>✳</b> MAKE A MESS <b>✳</b> MAKE IT WORK <b>✳</b></span>
+              <span>CODE <b><SparkMark /></b> DRAW <b><SparkMark /></b> QUESTION <b><SparkMark /></b> MAKE A MESS <b><SparkMark /></b> MAKE IT WORK <b><SparkMark /></b></span>
             </div>
           ))}
         </div>

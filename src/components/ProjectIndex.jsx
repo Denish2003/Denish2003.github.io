@@ -1,3 +1,4 @@
+import { ArrowUpRight } from './ArrowUpRight.jsx'
 import { Link } from 'react-router-dom'
 import { ProjectPreview } from './ProjectPreview.jsx'
 
@@ -39,7 +40,7 @@ export function ProjectIndex({ projects }) {
           {project.caseStudy
             ? <Link className="project-read-link" to={`/work/${project.id}`}>Read case study</Link>
             : project.paper && <a className="project-read-link" href={project.paper.href} target="_blank"
-                rel="noopener noreferrer">Read paper <span className="visually-hidden">(PDF, opens in a new tab)</span><span aria-hidden="true">↗</span></a>}
+                rel="noopener noreferrer">Read paper <span className="visually-hidden">(PDF, opens in a new tab)</span><ArrowUpRight /></a>}
         </div>
       </article>
     </li>)}

@@ -1,3 +1,4 @@
+import { SparkMark } from '../components/SparkMark.jsx'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import AnimatedInkArtwork from '../components/AnimatedInkArtwork.jsx'
@@ -391,7 +392,7 @@ export default function Home() {
         </div>
 
         <div className="studio-stage">
-          <p className="studio-kicker"><span aria-hidden="true">✳</span> A small note on how I work</p>
+          <p className="studio-kicker"><span aria-hidden="true"><SparkMark /></span> A small note on how I work</p>
           <h2 className="studio-title" id="studio-title">
             <span className="studio-title-line">Too many tabs.</span>
             <span className="studio-title-line studio-highlight">All on purpose.</span>
@@ -414,10 +415,10 @@ export default function Home() {
           <div className="marquee-track">
             {[0, 1].map(copy => (
               <span className="marquee-group" key={copy}>
-                <span>BUILD SOMETHING</span><i>✳</i>
-                <span>MAKE IT HUMAN</span><i>✳</i>
-                <span>KEEP THE SKETCHBOOK OPEN</span><i>✳</i>
-                <span>FOLLOW THE QUESTION</span><i>✳</i>
+                <span>BUILD SOMETHING</span><i><SparkMark /></i>
+                <span>MAKE IT HUMAN</span><i><SparkMark /></i>
+                <span>KEEP THE SKETCHBOOK OPEN</span><i><SparkMark /></i>
+                <span>FOLLOW THE QUESTION</span><i><SparkMark /></i>
               </span>
             ))}
           </div>
@@ -479,7 +480,7 @@ export default function Home() {
 
           <div className="home-entryways-footer">
             <span>PORTFOLIO INDEX</span>
-            <span>WORK / ABOUT / ART <b>✳</b></span>
+            <span>WORK / ABOUT / ART <b><SparkMark /></b></span>
           </div>
         </div>
       </section>

@@ -661,3 +661,36 @@ a.project-preview:hover, a.project-preview:focus-visible { border-color: var(--a
   .home-portrait-stage { width: min(100%, 470px, calc(100svh - 440px)); }
   .home-portrait { width: 100%; }
 }
+
+/* SVG marks keep the same appearance on platforms with emoji glyph fonts. */
+.spark-mark {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.12em;
+  flex: none;
+}
+
+@media (max-width: 600px) {
+  .art-page .gallery-grid {
+    columns: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding-bottom: 64px;
+  }
+  .art-page .gallery-card { margin: 0; min-width: 0; }
+  /* Only the visible face contributes to the card height on narrow screens. */
+  .art-page .gallery-flip {
+    display: block;
+    transform: none;
+    transform-style: flat;
+    transition: none;
+  }
+  .art-page .gallery-front-panel { display: block; }
+  .art-page .gallery-front-panel .gallery-item { height: auto; }
+  .art-page .gallery-face-back { display: none; transform: none; min-height: 0; }
+  .art-page .gallery-flip.is-flipped .gallery-front-panel { display: none; }
+  .art-page .gallery-flip.is-flipped .gallery-face-back { display: flex; }
+  .art-page .gallery-caption-title { overflow-wrap: anywhere; }
+}
